@@ -85,7 +85,7 @@
     const pk = G.compPerk();
     let hits = pk === "double" && R.chance(0.2) ? 2 : 1;
     for (let i = 0; i < hits; i++) {
-      let dmg = Math.max(1, Math.round(c.atk * R.range(0.7, 1.1) * (pk === "fire" ? 1.6 : 1) - eDef(e) * 0.4));
+      let dmg = Math.max(1, Math.round(c.atk * G.compMult() * R.range(0.7, 1.1) * (pk === "fire" ? 1.6 : 1) - eDef(e) * 0.4));
       e.hp -= dmg;
       log("💞 **" + c.name + "** attacks for " + dmg + "!" + (hits > 1 && i === 1 ? " Twice! Zoomies!" : ""), "comp");
       if (pk === "stun" && R.chance(0.15)) { S.cb.e.stun = 1; log("💞 " + c.name + " stuns her!", "comp"); }

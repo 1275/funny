@@ -81,6 +81,27 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 .pill.rent.hot { background: var(--sun); animation: wobble .6s ease-in-out infinite alternate; }
 .pill.comp { background: #ffe0f0; padding-left: 2px; }
 .pill.gold { background: var(--sun); }
+button.pill { font: inherit; font-size: 13px; color: var(--ink); cursor: pointer; }
+.pill.comp { animation: wobble 1.6s ease-in-out infinite alternate; }
+.ptag { background: #fff; border: 1.5px solid var(--ink); border-radius: 999px; padding: 0 7px; font-size: 13px; }
+.stage { background: #ffe0f0; border: 1.5px solid var(--ink); border-radius: 999px; padding: 0 7px; font-size: 13px; white-space: nowrap; }
+.quote { font-style: italic; color: var(--ink2); font-size: 13px; }
+.prof { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; align-items: start; }
+.prof-pic { position: relative; background: linear-gradient(180deg, #ffd6e8, #fff); border: 3px solid var(--ink); border-radius: 16px; height: 168px; overflow: hidden; }
+.prof-pic svg { width: 100%; height: 100%; display: block; }
+.prof-stage { position: absolute; left: 4px; right: 4px; bottom: 4px; text-align: center; background: var(--ink); color: var(--cream); border-radius: 999px; font-size: 13px; padding: 1px 4px; }
+.prof-name { font-family: "Lilita One", Nunito, sans-serif; font-size: 22px; line-height: 1.1; }
+.prof-name b { font-weight: 400; }
+.prof-tags { display: flex; flex-wrap: wrap; gap: 4px; margin: 5px 0; }
+.prof-tags span { background: var(--sun); border: 2px solid var(--ink); border-radius: 999px; padding: 0 8px; font-size: 13px; }
+.prof-prompt { background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 6px 9px; font-size: 14px; }
+.prof-prompt small { display: block; color: var(--ink2); font-size: 13px; }
+.prof-list { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 10px; margin: 10px 0 0; font-size: 14px; }
+.prof-list dt { color: var(--ink2); font-weight: 800; }
+.prof-list dd { margin: 0; }
+.ll-partner { display: flex; gap: 10px; align-items: center; background: #ffe0f0; border: 2.5px solid var(--ink); border-radius: 14px; padding: 8px; margin-bottom: 8px; font-size: 14px; }
+svg.llp { width: 64px; height: 64px; border-radius: 12px; background: #fff; border: 2px solid var(--ink); flex: none; }
+table.notes td:first-child { width: 30%; }
 svg.mini { width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 1.5px solid var(--ink); }
 @keyframes wobble { to { transform: rotate(-3deg); } }
 

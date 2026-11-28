@@ -37,12 +37,33 @@ Tap the mini-map for the big map. Tap the log to read the whole story. Keys 1–
 ## What's in it
 
 - **35 monster girl species**, each with her own SVG model, palette, moves, likes, hates,
-  pickup-line preferences, special lines and companion perk. Plus random personalities
-  (tsundere, delulu, chronically online…) and silly titles ("Grizzelda Who Microwaves Fish").
-- **Flirting system:** six line styles (cheesy, nerdy, bold, wholesome, unhinged, poetic).
-  Fill her heart meter to 100% → she's smitten → date her, be friends, or make her your companion.
-  Companions fight with you, give a perk, and get jealous.
-- **175+ items** in garbage, common, rare, epic, legendary and cursed tiers, with random affixes
+  pickup-line preferences, special lines and companion perk, plus silly titles ("Grizzelda Who Microwaves Fish").
+- **22 personalities** on top of the species, each with her own look, pose, speech style, lines and date taste:
+  the **Well-Actually Redditor** (fedora, glasses, finger raised: "Well, ACTUALLY… Source: trust me. Edit: typo."),
+  Gym Rat (sportswear, dumbbells, flexing), Diva, E-Girl Gamer, Cottagecore, Goth, Influencer, Theater Kid,
+  Astrology Girl, Crypto Girl (laser eyes), Cowgirl, Tsundere, Shy, Chaotic, Sarcastic, Wholesome, Delulu,
+  Chronically Online, Girlboss, Eepy, Gremlin, Hopeless Romantic.
+- **Detailed models:** body builds (petite, tall, athletic with abs, soft), poses (flex, hand on hip, peace sign,
+  "well actually" point, arms crossed, selfie, blowing a kiss, waving), held items (dumbbell, kettlebell, protein
+  shaker, phone, fan, mic, book, boba, rose, wand, staff…), outfits (sportswear, tracksuit, hoodie with text,
+  overalls, leather jacket, cardigan, tee + skirt, gowns, robes, armor), patterns, sneakers/boots/heels, striped socks,
+  makeup (lipstick, eyeshadow, winged liner), ombre and streaked hair, and accessories (fedora, cowboy hat, cat-ear
+  headphones, flower crown, sunglasses, choker, pearls, sweatband, towel, monocle…). Moods change the face and pose:
+  hostile, friendly, flirty (wink), smitten (heart eyes).
+- **Flirting system:** six line styles (cheesy, nerdy, bold, wholesome, unhinged, poetic), 90+ pickup lines.
+  You learn what each species likes and hates; the flirt menu marks it with 💖 / 💀.
+- **Romance:**
+  - Relationship stages: Stranger → Mutuals → Talking Stage → Situationship → Down Bad → Smitten, with milestone moments.
+  - A **dating-app profile** for every girl: age, star sign, looking for, love language, green flag, red flag, ick, anthem, a prompt.
+  - **Date mini-game:** pick a spot (coffee shop, karaoke, haunted house, gym date, axe throwing…), then make three choices
+    (the talk, a plot twist, the ending). Result: disaster, awkward, cute or perfect. A perfect date gives +1 Rizz forever.
+  - **Partner ladder:** party member → dating → girlfriend → engaged (needs a ring) → **wife**. Deep talks, cuddles,
+    date nights, gifts. Each step makes her perk stronger. Marriage gives +2 to every main stat and a wedding.
+    Tap her name at the top of the screen to spend time with her.
+  - Admirers write you love letters and show up again. Exes post cryptic stories and turn up with new partners.
+  - Romance events: speed dating, a dating-app match, kiss cam, rizz-off with a rival, Cupid's Intern, fortune cookie soulmate.
+  - Menu → 💘 Love Life shows your partner, admirers, exes and notes.
+- **180+ items** in garbage, common, rare, epic, legendary and cursed tiers, with random affixes
   ("Unhinged Rusty Sword of Touching Grass") and +levels.
 - **Cursed items that mess with the actual game:** UwU text, CAPS LOCK, pirate speak, vowel-eating,
   Comic Sans, grayscale, upside-down view, swapped east/west, shuffled buttons, input lag, kazoo
@@ -52,7 +73,7 @@ Tap the mini-map for the big map. Tap the log to read the whole story. Keys 1–
 - **19 goddesses.** The Great Gouda turns your whole inventory (equipped stuff too) into cheese.
   Cheese is edible. Cursed cheese is edible too. Others turn everything into rubber ducks, bread,
   crabs, glitter or gold, reroll your stats, make you perfectly mid, or leave you on read.
-- **~50 random events:** the flying toaster, raining frogs, a vending machine, a gacha machine,
+- **~60 random events:** the flying toaster, raining frogs, a vending machine, a gacha machine,
   the sword in the stone, a tax witch, a loot goblin, a gnome strike, a dog (pet the dog), and more.
 - **14 biomes** with their own scenery, colors, particles and spawns, plus a day/night cycle.
 - **Shops** (junk dealer that buys garbage, crypto witch, MLM fairy, thrift mimic that bites…),
@@ -69,12 +90,14 @@ js/core.js            shared helpers: random, seeded hash, text curses, synth au
 js/data_items.js      every item, rarities, affixes, prayer materials (cheese, duck, bread…)
 js/data_monsters.js   every species: look, stats, moves, likes, lines, perks; personalities, titles
 js/data_world.js      biomes, flavor text, backgrounds, skills, effects, gods, shops, wanderers, riddles
-js/data_dialogue.js   pickup lines, reactions, compliments, insults, dates, landlady, boss
+js/data_dialogue.js   pickup lines, reactions, compliments, insults, landlady, boss
+js/data_personality.js personalities (look, speech, lines), species style (builds, held items, date taste)
+js/data_romance.js    relationship stages, profiles, date mini-game, partner talk, proposals, letters, more lines
 js/data_events.js     random events with choices
-js/art.js             procedural SVG: monster girls (from parts), objects, first-person scenes
+js/art.js             procedural SVG: girls (build, pose, outfit, held item, makeup, accessories), objects, scenes
 js/game.js            state, stats, items, map generation, movement, time, rent, search, rest, prayers
 js/combat.js          turn-based fights, skills, enemy AI, fight endings
-js/social.js          talk, flirt, gifts, insults, rumors, services, shops, barter, smitten, landlady
+js/social.js          talk, flirt, gifts, profiles, dates, partner romance, love life, services, shops, landlady
 js/ui.js              rendering, buttons, modals, inventory, map, menus, title, game over
 js/main.js            boot
 tools/build.js        bundles everything into dist/rizz-quest.html
@@ -91,7 +114,8 @@ Everything lives on one global object, `G`. The whole save is `G.S`.
   (hair style, eyes, mouth, ears, outfit, body, extras), then add her to a biome's `spawns` in `js/data_world.js`.
 - **Event:** add an object to `G.EVENTS` in `js/data_events.js`. Each choice returns the text the player sees.
 - **Goddess:** add her to `G.GODS` in `js/data_world.js` and her effect to `GOD_FX` in `js/game.js`.
-- **Pickup lines:** add strings to `G.PICKUP` in `js/data_dialogue.js`.
+- **Pickup lines:** add strings to `G.PICKUP` in `js/data_dialogue.js` or `js/data_romance.js`.
+- **Personality:** copy one in `js/data_personality.js`. Set her look (accessories, pose, held item), `say` (words she adds) and lines.
 
 ## Tone
 

@@ -28,6 +28,7 @@
       frags: 0, fragTimer: 0, boss: null, won: false, gods: [], godDay: 0, moonVal: 20, lastBiome: null, adCounter: 0,
       stats: { kills: 0, flirts: 0, flirtWins: 0, dates: 0, steps: 0, prayers: 0, smitten: 0, gold: 0, items: 0, cheesed: 0, gifts: 0 },
     };
+    G.ensureRomance();
     bg.items.forEach((id) => {
       const it = G.makeItem(id, { plain: true });
       if (it) G.S.inv.push(it);
@@ -46,6 +47,16 @@
     log("Welcome to **Rizz Quest**, " + p.name + ". You are a " + bg.n + ". Your rent is " + G.S.rentAmt + " gold, due on day " + G.S.rentDue + ". Your landlady is a dragon.", "sys");
     log("Find 3 **Map Fragments** to locate the Dark Queen and her **Golden Spork of Destiny**. Or just flirt with everything. Your call.", "sys");
   };
+  /* Older saves get the romance fields too. */
+  G.ensureRomance = function () {
+    const S = G.S;
+    if (!S) return;
+    S.romance = S.romance || { admirers: [], exes: [], best: 0, married: null };
+    S.known = S.known || {};
+    if (S.comp && !S.comp.status) S.comp.status = "party";
+  };
+  G.compStatus = () => (G.S.comp ? G.COMP_STATUS[G.S.comp.status || "party"] : null);
+  G.compMult = () => (G.S.comp ? G.COMP_STATUS[G.S.comp.status || "party"].mult : 1);
   G.bg = () => G.BACKGROUNDS.find((b) => b.id === G.S.p.bg) || G.BACKGROUNDS[0];
 
   /* ================= STATS ================= */
@@ -63,15 +74,17 @@
     }
     const pk = G.compPerk();
     if (pk) {
-      if (pk === "atk" && k === "atk") v += 3;
-      if (pk === "def" && k === "def") v += 3;
-      if (pk === "luck" && k === "luck") v += 3;
-      if (pk === "rizz" && k === "rizz") v += 3;
-      if (pk === "regen" && k === "regen") v += 1;
-      if (pk === "vibes" && k === "vregen") v += 1;
-      if (pk === "crit" && k === "crit") v += 10;
-      if (pk === "xp" && k === "xpb") v += 25;
+      const mu = G.compMult();
+      if (pk === "atk" && k === "atk") v += Math.round(3 * mu);
+      if (pk === "def" && k === "def") v += Math.round(3 * mu);
+      if (pk === "luck" && k === "luck") v += Math.round(3 * mu);
+      if (pk === "rizz" && k === "rizz") v += Math.round(3 * mu);
+      if (pk === "regen" && k === "regen") v += Math.round(mu);
+      if (pk === "vibes" && k === "vregen") v += Math.round(mu);
+      if (pk === "crit" && k === "crit") v += Math.round(10 * mu);
+      if (pk === "xp" && k === "xpb") v += Math.round(25 * mu);
       if (pk === "scout" && k === "scout") v += 2;
+      if (S.comp.status === "married" && (k === "atk" || k === "def" || k === "rizz" || k === "luck")) v += 2;
     }
     if (k === "atk") return S.effects.frog ? 1 : Math.max(1, v);
     if (k === "hp") return Math.max(1, v);
@@ -593,7 +606,7 @@
   };
   G.pickEvent = function (b) {
     const S = G.S;
-    const pool = G.EVENTS.filter((e) => (!e.minTurn || S.turn >= e.minTurn) && (!e.unique || !S.flags["u_" + e.unique]));
+    const pool = G.EVENTS.filter((e) => (!e.minTurn || S.turn >= e.minTurn) && (!e.unique || !S.flags["u_" + e.unique]) && (!e.req || e.req()));
     return R.weighted(pool, (e) => e.w);
   };
   G.genContent = function (t, x, y) {
@@ -639,22 +652,87 @@
   };
 
   /* ================= CHARACTERS ================= */
-  G.resolveLook = function (L) {
+  const HATS = ["witchhat", "mushcap", "minerhat", "fedora", "cowboyhat", "nightcap", "beanie", "crown", "tiara", "flowercrown", "catphones", "snakehair", "halo"];
+  const SOFT_MOUTH = ["smile", "smirk", "open", "flat", "blep", "lips"];
+  const addExtra = (look, e) => {
+    if (look.extras.indexOf(e) >= 0) return;
+    if (HATS.indexOf(e) >= 0 && look.extras.some((x) => HATS.indexOf(x) >= 0)) return;
+    if (e === "shades" && look.extras.indexOf("glasses") >= 0) return;
+    look.extras.push(e);
+  };
+  G.resolveLook = function (L, sp, pers, plain) {
     const pick = (v) => (Array.isArray(v) ? R.pick(v) : v);
     const look = {
       skin: pick(L.skin), hair: pick(L.hair), style: pick(L.styles), eyes: pick(L.eyes), eyeColor: pick(L.eyeColor), mouth: pick(L.mouth),
       ears: pick(L.ears) || "none", nose: pick(L.nose) || "dot", outfit: pick(L.outfit) || "dress", outfitColor: pick(L.outfitColor),
       accent: L.accent ? pick(L.accent) : null, body: L.body || "normal", tailColor: L.tailColor ? pick(L.tailColor) : null,
       wingColor: L.wingColor ? pick(L.wingColor) : null, scale: (L.scale || 1) * R.range(0.95, 1.05), extras: [],
-      bowColor: R.pick(["#ff5c8a", "#7c5cff", "#06d6a0", "#ffd60a", "#e63946"]),
+      bowColor: R.pick(["#ff5c8a", "#7c5cff", "#06d6a0", "#ffd60a", "#e63946"]), build: "regular", pose: "down",
     };
     if (look.hair === "none") { look.style = "none"; look.hair = "#2b2233"; }
     look.extras = (L.always || []).concat(L.extras ? pick(L.extras) : []);
-    if (R.chance(0.12)) look.extras.push(R.pick(["glasses", "bow", "flower", "earrings", "freckles", "blush", "headband", "scarf"]));
+    if (plain) return look;
+    const ST = (G.SPECIES_STYLE && G.SPECIES_STYLE[sp]) || {};
+    const dressy = look.body === "normal" || look.body === "float";
+    const anyTop = look.body !== "slime" && look.body !== "mimic";
+    look.build = R.chance(0.75) && ST.builds ? R.pick(ST.builds) : R.pick(["regular", "regular", "petite", "tall", "athletic", "soft"]);
+    if (anyTop && R.chance(0.28)) look.outfit = R.pick(G.CASUAL_OUTFITS);
+    if (look.outfit === "hoodie") look.hoodieText = R.pick(["SLAY", "NO.", "BRB", "HISS", "RENT?", "LOL", "MOOD", "UGH", "SIMP", "NPC", ""]);
+    look.legColor = R.pick(["#2b2d42", "#1d1d24", "#7c5cff", "#ff5c8a", "#264653"]);
+    look.jacketColor = R.pick(["#1d1d24", "#5c3d2e", "#6a4c93", "#e63946"]);
+    look.cardiColor = R.pick(["#e9c46a", "#f4a3b6", "#90be6d", "#bde0fe", "#fff3d6"]);
+    look.shirtColor = R.pick(["#ffffff", "#fff3d6", "#ffd6e0", "#caf0f8"]);
+    look.skirtColor = R.pick(["#1d1d24", "#6a4c93", "#e63946", "#264653", "#ff8fab"]);
+    look.shoes = dressy ? R.weighted(["flats", "sneakers", "boots", "heels"], (k) => ({ flats: 40, sneakers: 28, boots: 22, heels: 10 }[k])) : "flats";
+    if (dressy && R.chance(0.2)) look.socks = R.pick(["striped", "white"]);
+    if (R.chance(0.35)) look.lip = R.pick(G.LIP_COLORS);
+    if (R.chance(0.3)) look.shadow = R.pick(G.SHADOW_COLORS);
+    if (R.chance(0.22)) look.liner = true;
+    if (look.hair !== "same" && look.style !== "none" && look.style !== "snakes") {
+      if (R.chance(0.15)) look.ombre = R.pick(G.OMBRE_COLORS);
+      else if (R.chance(0.15)) look.streak = R.pick(G.OMBRE_COLORS);
+      if (["long", "bob", "twin", "pony"].indexOf(look.style) >= 0 && R.chance(0.3)) look.style = R.pick(["drills", "spacebuns", "wolf", "curly", "highpony"]);
+    }
+    if (R.chance(0.2)) look.pattern = R.pick(["dots", "stripes", "stars", "hearts", "checker"]);
+    if (ST.holds && R.chance(0.45)) look.hold = R.pick(ST.holds);
+    look.happy = R.chance(0.3);
+    look.pose = R.pick(["down", "down", "wave", "hip", "peace", "hold"]);
+    if (look.pose === "hold" && !look.hold) look.pose = "down";
+    const pl = pers && pers.look;
+    if (pl) {
+      (pl.add || []).forEach((e) => addExtra(look, e));
+      if (pl.pose) look.pose = pl.pose;
+      if (pl.hold) { const h = R.pick(pl.hold); if (h) look.hold = h; }
+      if (pl.outfit && anyTop) look.outfit = R.pick(pl.outfit);
+      if (pl.build) look.build = pl.build;
+      if (pl.mouth && SOFT_MOUTH.indexOf(look.mouth) >= 0) look.mouth = pl.mouth;
+      if (pl.eyes && ["big", "lashes", "dot", "slit"].indexOf(look.eyes) >= 0) look.eyes = pl.eyes;
+      ["lip", "shadow", "shoes", "pattern"].forEach((k) => { if (pl[k] && (k !== "shoes" || dressy)) look[k] = pl[k]; });
+      if (pl.liner) look.liner = true;
+      if (pl.happy) look.happy = true;
+      if (pl.laser) look.laser = true;
+      if (pl.ombre && look.hair !== "same" && look.style !== "none") look.ombre = R.pick(G.OMBRE_COLORS);
+      if (pl.streak && look.hair !== "same" && look.style !== "none") look.streak = R.pick(G.OMBRE_COLORS);
+    }
+    if (R.chance(0.35)) addExtra(look, R.pick(G.FUN_EXTRAS));
+    if (R.chance(0.15)) addExtra(look, R.pick(G.FUN_EXTRAS));
+    if (R.chance(0.08)) look.eyes = look.eyes === "big" || look.eyes === "lashes" ? "star" : look.eyes;
+    if (look.eyes === "cyclops" && (look.extras.indexOf("glasses") >= 0 || look.extras.indexOf("shades") >= 0)) look.extras = look.extras.filter((e) => e !== "glasses" && e !== "shades").concat(["monocle"]);
     return look;
   };
+  G.makeProfile = function (c) {
+    const P = G.PROFILE;
+    const pr = R.pick(P.prompts);
+    return {
+      age: G.AGES[c.sp] || String(R.int(21, 34)), sign: R.pick(P.signs), hobbies: R.sample(P.hobbies, 2), green: R.pick(P.green), red: R.pick(P.red),
+      ick: R.pick(P.icks), love: R.pick(P.love), looking: R.pick(P.looking), prompt: [pr[0], R.pick(pr[1])], anthem: R.pick(P.anthems), contact: R.pick(G.CONTACT_NAMES),
+    };
+  };
+  G.persOf = (c) => G.PERS[c && c.pers] || G.PERS.theater;
   G.rollMood = function () {
-    const host = 0.48 + (G.isNight() ? 0.15 : 0);
+    const p = G.S.p;
+    const near = Math.hypot(p.x, p.y) < 5;
+    const host = (near ? 0.3 : 0.48) + (G.isNight() ? 0.15 : 0);
     const r = R.f();
     return r < host ? "hostile" : r < host + 0.34 ? "neutral" : "friendly";
   };
@@ -663,11 +741,14 @@
     const S = G.SPECIES[sp];
     const lvl = opts.level || 1;
     const elite = opts.elite != null ? opts.elite : R.chance(0.06 + lvl * 0.004);
+    const fav = G.SPECIES_PERS && G.SPECIES_PERS[sp];
+    const pers = opts.pers ? G.PERS[opts.pers] : fav && R.chance(0.45) ? G.PERS[R.pick(fav)] : R.pick(G.PERSONALITIES);
     const c = {
       uid: G.uid(), kind: opts.kind || "monster", sp, name: opts.name || R.pick(S.names), title: opts.title || R.pick(G.EPITHETS),
-      level: lvl, elite, pers: R.pick(G.PERSONALITIES).id, look: G.resolveLook(S.look), aff: opts.aff || 0,
-      mood: opts.mood || G.rollMood(), talks: 0, flirts: 0, gifts: 0, compl: 0, stolen: 0, stolenItems: [],
+      level: lvl, elite, pers: pers.id, look: G.resolveLook(S.look, sp, pers, opts.plainLook), aff: opts.aff || 0,
+      mood: opts.mood || G.rollMood(), talks: 0, flirts: 0, gifts: 0, compl: 0, stolen: 0, stolenItems: [], quote: R.pick(pers.quote),
     };
+    c.prof = G.makeProfile(c);
     const m = elite ? 1.5 : 1;
     c.maxHp = Math.round((S.hp + S.hpL * (lvl - 1)) * m);
     c.hp = c.maxHp;
@@ -702,14 +783,27 @@
     return c;
   };
   G.makeBoss = function () {
-    const c = G.makeChar("darkqueen", { kind: "boss", level: G.S.p.level + 3, mood: "hostile", elite: true, name: "Queen Malvina", title: "Supreme Overlady of Mild Inconvenience" });
+    const c = G.makeChar("darkqueen", { kind: "boss", level: G.S.p.level + 3, mood: "hostile", elite: true, name: "Queen Malvina", title: "Supreme Overlady of Mild Inconvenience", pers: "diva", plainLook: true });
+    c.look.build = "tall";
+    c.look.pose = "hip";
+    c.look.hold = "scepter";
+    c.look.liner = true;
+    c.look.lip = "#7b2cbf";
+    c.look.extras.push("sparkles");
     c.maxHp = Math.round(c.maxHp * 1.6);
     c.hp = c.maxHp;
     return c;
   };
   G.makeLandlady = function () {
-    const c = G.makeChar("dragon", { kind: "landlady", level: G.S.p.level + 4, mood: "neutral", elite: true, name: "Landlady Drakonia", title: "Owner of Unit 0,0" });
-    c.look.extras = c.look.extras.filter((e) => e !== "crown").concat(["glasses"]);
+    const c = G.makeChar("dragon", { kind: "landlady", level: G.S.p.level + 4, mood: "neutral", elite: true, name: "Landlady Drakonia", title: "Owner of Unit 0,0", pers: "girlboss", plainLook: true });
+    c.look.extras = c.look.extras.filter((e) => e !== "crown").concat(["glasses", "pearls"]);
+    c.look.build = "tall";
+    c.look.pose = "hip";
+    c.look.hold = "coffee";
+    c.look.outfit = "suit";
+    c.look.outfitColor = "#9d0208";
+    c.look.lip = "#c9184a";
+    c.look.shoes = "heels";
     c.look.style = "bun";
     c.look.hair = "#d62828";
     c.maxHp = Math.round(c.maxHp * 1.4);
@@ -894,6 +988,41 @@
       const lines = G.SPECIES[S.comp.sp].comp || [];
       if (lines.length) log("💞 " + G.fill(R.pick(lines), { c: S.comp.name }), "comp");
     }
+    G.ensureRomance();
+    const ro = S.romance;
+    if (ro.admirers.length && R.chance(0.03)) {
+      const a = R.pick(ro.admirers);
+      const here = G.here();
+      if (!here && R.chance(0.35) && S.mode === "explore" && !(S.p.x === 0 && S.p.y === 0)) {
+        const c = G.makeChar(a.sp, { kind: "monster", level: G.levelAt(S.p.x, S.p.y), mood: "friendly", aff: 70, name: a.name, title: a.title, pers: a.pers });
+        c.look = a.look;
+        c.admirer = 1;
+        G.curTile().c = { kind: "monster", char: c };
+        log("💌 " + G.fill(R.pick(G.ADMIRER_VISIT), { n: "**" + a.name + "**" }), "flirt");
+      } else {
+        log(G.fill(R.pick(G.LETTERS), { n: "**" + a.name + "**" }), "flirt");
+        G.addItem(R.chance(0.5) ? G.makeItem(R.pick(["single_rose", "love_letter", "chocolate", "cookie", "mixtape"])) : G.rollItem({ minRarity: "common", noCursed: true }));
+      }
+    }
+    if (ro.exes.length && R.chance(0.012)) {
+      const e = R.pick(ro.exes);
+      log(G.fill(R.pick(G.EX_EVENTS), { n: "**" + e.name + "**" }), "bad");
+      G.gainVibes(-1);
+    }
+  };
+  G.addAdmirer = function (c) {
+    G.ensureRomance();
+    const ro = G.S.romance;
+    if (ro.admirers.some((a) => a.name === c.name && a.sp === c.sp)) return;
+    ro.admirers.push({ name: c.name, sp: c.sp, title: c.title, pers: c.pers, look: c.look });
+    if (ro.admirers.length > 10) ro.admirers.shift();
+  };
+  G.addEx = function (c) {
+    G.ensureRomance();
+    const ro = G.S.romance;
+    ro.exes.push({ name: c.name, sp: c.sp, status: c.status || "party" });
+    if (ro.exes.length > 10) ro.exes.shift();
+    ro.admirers = ro.admirers.filter((a) => a.name !== c.name);
   };
   G.onTimer = function (it) {
     if (it.special === "tick") {

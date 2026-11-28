@@ -29,6 +29,10 @@
       if (a) press(b, a.fn);
     });
     els.mini.addEventListener("click", () => { if (G.S) U.mapModal(); });
+    els.status.addEventListener("click", (ev) => {
+      if (!G.S || U.isOpen() || G.S.mode !== "explore") return;
+      if (ev.target.closest("[data-partner]")) { G.audio.init(); G.audio.play("flirt"); G.social.partner(); }
+    });
     els.log.addEventListener("click", () => { if (G.S) U.logModal(); });
     $("#btnMenu").addEventListener("click", () => { if (G.S) U.menu(); });
     els.modal.addEventListener("click", onModalClick);
@@ -118,7 +122,7 @@
       const e = G.EFFECTS[id];
       if (e) st += '<span class="pill' + (e.bad ? " bad" : " good") + '" title="' + G.esc(e.n) + '">' + e.i + " " + S.effects[id] + "</span>";
     }
-    if (S.comp) st += '<span class="pill comp">' + G.art.portrait(S.comp.look, "smitten", "mini") + " " + G.esc(S.comp.name) + " " + Math.round(S.comp.aff) + "💗</span>";
+    if (S.comp) st += '<button class="pill comp" data-partner="1" title="Spend time with her">' + G.art.portrait(S.comp.look, "smitten", "mini") + " " + G.compStatus().i + " " + G.esc(S.comp.name) + " " + Math.round(S.comp.aff) + "💗</button>";
     els.status.innerHTML = st;
     // fx classes
     els.app.classList.toggle("fx-comic", !!fx.comic);
@@ -140,7 +144,7 @@
     if (!c) return null;
     if (c.char) {
       const ch = c.char;
-      return { look: ch.look, mood: ch.mood === "smitten" ? "smitten" : ch.mood === "hostile" ? "hostile" : ch.aff > 55 ? "friendly" : ch.mood === "friendly" ? "friendly" : "neutral", elite: ch.elite, big: c.kind === "boss" || c.kind === "landlady", backdrop: c.kind === "tavern" ? "tavern" : c.kind === "boss" ? "throne" : null };
+      return { look: ch.look, mood: G.social.viewMood(ch), elite: ch.elite, big: c.kind === "boss" || c.kind === "landlady", backdrop: c.kind === "tavern" ? "tavern" : c.kind === "boss" ? "throne" : null };
     }
     if (c.kind === "home") return { art: "home" };
     if (c.kind === "shrine") return { art: "shrine" };
@@ -172,7 +176,8 @@
     let html = "";
     if (c && c.char) {
       const ch = c.char, sp = G.SPECIES[ch.sp];
-      html = '<b>' + G.esc(ch.name) + "</b> <span>" + G.esc(sp.n) + " · Lv " + ch.level + (ch.elite ? " ★" : "") + '</span> <span class="mood m-' + ch.mood + '">' + ch.mood + "</span>" + (ch.aff ? ' <span class="aff">' + ch.aff + "💗</span>" : "");
+      const P = G.persOf(ch), stg = G.stageOf(ch.aff);
+      html = '<b>' + G.esc(ch.name) + "</b> <span>" + G.esc(sp.n) + " · Lv " + ch.level + (ch.elite ? " ★" : "") + '</span> <span class="ptag" title="' + G.esc(P.n) + '">' + P.i + " " + G.esc(P.n) + '</span> <span class="mood m-' + ch.mood + '">' + ch.mood + "</span>" + (ch.aff ? ' <span class="aff">' + stg.i + " " + ch.aff + "💗</span>" : "");
       if (c.kind === "merchant" || c.kind === "tavern") html += ' <span class="pill gold">shop</span>';
     } else if (c) {
       const names = { home: "🏠 Your Apartment (Unit 0,0)", shrine: "⛩️ Shrine of " + (G.godOf(c.god) || {}).n, chest: c.opened ? "Empty chest" : "📦 Treasure chest" };
@@ -235,7 +240,7 @@
       { id: "attack", i: "⚔️", l: "Attack", cls: "b-fight", on: !busy, fn: () => G.combat.act("attack") },
       { id: "skill", i: "✨", l: "Skill", cls: "b-pray", on: !busy, fn: () => U.skillModal() },
       { id: "item", i: "🧪", l: "Item", cls: "b-search", on: !busy, fn: () => U.combatItems() },
-      { id: "flirt", i: "💘", l: "Flirt", cls: "b-talk", on: !busy, fn: () => G.social.flirtMenu(e, true) },
+      { id: "flirt", i: "💘", l: "Flirt", cls: "b-talk", on: !busy, fn: () => (e ? G.social.flirtMenu(e, true) : G.combat.end("vanish")) },
       { id: "defend", i: "🛡️", l: "Defend", cls: "b-bag", on: !busy, fn: () => G.combat.act("defend") },
       { id: "bribe", i: "💸", l: "Bribe", badge: e ? G.combat.bribeCost(e) + "g" : "", cls: "b-trade", on: !busy, fn: () => G.combat.act("bribe") },
       { id: "beg", i: "🥺", l: "Beg", cls: "b-rest", on: !busy, fn: () => G.combat.act("beg") },
@@ -450,13 +455,14 @@
     let pre = "";
     if (ev.f && !again) pre = ev.f() || "";
     if (pre) U.log(pre, "ev");
-    if (!ev.ch) {
+    const chs = ev.chf ? ev.chf() : ev.ch;
+    if (!chs) {
       U.modal({ title: "Something happens", portrait: art, body: ev.t + "\n\n" + pre, choices: [{ t: "OK", fn: finish }], onClose: finish });
       return;
     }
     U.modal({
       title: again ? "Again?" : "Something happens", portrait: art, body: ev.t + (pre ? "\n\n" + pre : ""),
-      choices: ev.ch.map((ch) => ({
+      choices: chs.map((ch) => ({
         t: ch.t,
         fn: () => {
           let res = "";
@@ -606,6 +612,8 @@
       title: "Menu", sub: S.p.name + " · " + G.bg().n,
       choices: [
         { t: "📊 Stats", fn: () => { U.statsModal(); return "keep"; } },
+        { t: "💘 Love life", fn: () => { G.social.loveLife(); return "keep"; } },
+        S.comp && S.mode === "explore" ? { t: "💞 Spend time with " + S.comp.name, cls: "pink", fn: () => { G.social.partner(); return "keep"; } } : null,
         { t: "🗺️ Map", fn: () => { U.mapModal(); return "keep"; } },
         { t: "📜 Full log", fn: () => { U.logModal(); return "keep"; } },
         { t: "❓ How to play", fn: () => { U.help(); return "keep"; } },
@@ -740,6 +748,7 @@
   }
   U.startPlay = function () {
     const S = G.S;
+    G.ensureRomance();
     if (S.cb) S.cb.busy = false;
     if (S.mode === "combat" && !G.combat.enemy()) { S.mode = "explore"; S.cb = null; }
     const t = G.curTile();

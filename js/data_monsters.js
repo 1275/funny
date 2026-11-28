@@ -505,22 +505,6 @@
     },
   };
 
-  /* Personalities stack on top of species for extra randomness. */
-  G.PERSONALITIES = [
-    { id: "tsundere", n: "Tsundere", love: "bold", pre: ["“I-it's not like I LIKE you or anything!”", "“Hmph! Whatever!”"] },
-    { id: "shy", n: "Shy", love: "wholesome", pre: ["“…um… h-hi…”", "She hides behind her own hair."] },
-    { id: "chaotic", n: "Chaotic", love: "unhinged", pre: ["“LET'S GOOOO!”", "She is vibrating with chaos."] },
-    { id: "sarcastic", n: "Sarcastic", love: "nerdy", pre: ["“Oh wow. A visitor. Thrilling.”", "“Great. Fantastic. Love this.”"] },
-    { id: "dramatic", n: "Dramatic", love: "poetic", pre: ["“OH, the DRAMA of it all!”", "She faints. Then gets back up."] },
-    { id: "wholesome", n: "Wholesome", love: "wholesome", pre: ["“Hi friend!! Did you drink water today?”", "“You look like you need a hug.”"] },
-    { id: "delulu", n: "Delulu", love: "cheesy", pre: ["“I already know we're getting married.”", "“I've named our kids. All 9.”"] },
-    { id: "online", n: "Chronically Online", love: "nerdy", pre: ["“That's so real. That's so valid.”", "“No because literally.”"] },
-    { id: "girlboss", n: "Girlboss", love: "bold", pre: ["“I'm busy. Make it quick. Time is money.”", "“I run three businesses. Two are fake.”"] },
-    { id: "eepy", n: "Eepy", love: "wholesome", pre: ["“…zzz… huh? oh. hi. so eepy.”", "She yawns mid-sentence."] },
-    { id: "gremlin", n: "Gremlin", love: "unhinged", pre: ["“Hehehehe.”", "She's chewing on something. You don't know what."] },
-    { id: "hopeless", n: "Hopeless Romantic", love: "poetic", pre: ["“Is this… a meet-cute?”", "She sighs dreamily at nothing."] },
-  ];
-
   /* Funny titles: "Grizzelda the Slightly Moist" */
   G.EPITHETS = [
     "the Unbothered", "Who Owes You Money", "of the Group Chat", "the Chronically Online", "Destroyer of Vibes", "the Influencer",

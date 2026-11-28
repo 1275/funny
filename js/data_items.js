@@ -142,9 +142,17 @@
   I("dumbbell", "Pink Dumbbell", "🏋️", "junk", r, {}, 12, "Orcs will respect you for carrying this.", { tags: ["protein"] });
   I("romance_novel", "Spicy Romance Novel", "📕", "junk", r, {}, 12, "Title: 'The Orc Who Paid My Rent'. Witches love it.", { tags: ["book"] });
   I("yarn", "Ball of Yarn", "🧶", "junk", r, {}, 8, "For knitting. Or for cats. Or cat girls.", { tags: ["cute"] });
-  I("gold_ring", "Gold Ring", "💍", "junk", r, {}, 35, "Shiny! Dragons, harpies and goblins lose their minds.", { tags: ["shiny"] });
+  I("gold_ring", "Gold Ring", "💍", "junk", r, {}, 35, "Shiny! Dragons, harpies and goblins lose their minds. Also: proposals.", { tags: ["shiny", "ring"] });
   I("mooncoin", "MoonCoin", "🌕", "junk", r, {}, 20, "Value changes every day. To the moon! (Or to zero.)", { special: "moon", tags: ["shiny"] });
   I("ticking_box", "Mysterious Ticking Box", "📦", "junk", r, {}, 10, "Tick. Tick. Tick. Something happens in a while.", { timer: 30, special: "tick" });
+
+  /* ================= ROMANCE ================= */
+  I("single_rose", "Single Red Rose", "🌹", "junk", c, {}, 8, "Classic. Every girl in every biome gets the message.", { tags: ["flower", "romance"] });
+  I("love_letter", "Love Letter", "💌", "junk", c, {}, 4, "Sealed with a heart. Smells like perfume and ink.", { tags: ["romance", "book"] });
+  I("mixtape", "Mixtape", "📼", "junk", r, {}, 14, "Track 1: Wonderwall. Track 2: Wonderwall (Lute Cover). It's perfect.", { tags: ["romance", "cute"] });
+  I("photo_strip", "Photo Booth Strip", "🎞️", "trinket", r, { rizz: 2, luck: 1 }, 20, "Four photos of you two. In three of them she's making a face.", { tags: ["romance"] });
+  I("promise_ring", "Promise Ring", "💍", "trinket", e, { rizz: 3, luck: 2 }, 70, "A promise. Also works for proposals.", { tags: ["shiny", "romance", "ring"] });
+  I("heart_locket", "Heart Locket", "💝", "trinket", e, { rizz: 4, regen: 1 }, 75, "There's a tiny picture inside. It's Kevin.", { tags: ["shiny", "romance"] });
 
   /* ================= EPIC ================= */
   I("flaming_sword", "Flaming Sword of Overcompensation", "🔥", "weapon", e, { atk: 11 }, 60, "It's very big. And on fire. For no reason.");

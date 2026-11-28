@@ -433,5 +433,158 @@
         { t: "Yell at the cloud", f: () => { G.addEffect("sad", 10); return "The cloud cries harder. Now it's a storm. You feel bad."; } },
       ],
     },
+    /* ================= ROMANCE EVENTS ================= */
+    {
+      id: "speed_dating", w: 2.2, art: "emoji:⏱️",
+      t: "A fairy with a stopwatch runs a SPEED DATING booth in the middle of nowhere. “Three girls! Sixty seconds each! Pick your favorite! GO GO GO!”",
+      chf: () => {
+        const p = P(), lvl = G.levelAt(p.x, p.y);
+        const girls = [0, 1, 2].map(() => G.makeChar(G.pickSpecies(G.curTile().b, lvl), { kind: "monster", level: lvl, mood: "friendly", aff: 40 }));
+        return girls.map((c) => ({
+          t: c.name + " the " + G.SPECIES[c.sp].n + " · " + G.persOf(c).i + " " + G.persOf(c).n,
+          f: () => { G.curTile().c = { kind: "monster", char: c }; return "**" + c.name + "** says: " + G.social.say(c, R.pick(G.persOf(c).pre)) + " She's waiting right here. (40% affection already.)"; },
+        })).concat([{ t: "Run away", f: () => "You panic and run. The fairy blows a whistle at you. Rude." }]);
+      },
+    },
+    {
+      id: "dating_app", w: 2, art: "emoji:📱",
+      t: "Your phone buzzes. “It's a MATCH!” The profile says she's… 0.0 squares away.",
+      chf: () => {
+        const p = P(), lvl = G.levelAt(p.x, p.y);
+        const c = G.makeChar(G.pickSpecies(G.curTile().b, lvl), { kind: "monster", level: lvl, mood: "friendly", aff: 30 });
+        const pr = c.prof;
+        return [
+          { t: "💚 Swipe right on " + c.name + " (" + G.SPECIES[c.sp].n + ", " + pr.age + ")", f: () => { G.curTile().c = { kind: "monster", char: c }; return "**" + c.name + "** steps out from behind a tree. “Hi. I was literally right here.” Looking for: “" + pr.looking + "”. Red flag: “" + pr.red + "”. She's here now."; } },
+          { t: "⭐ Super like (3 Vibes)", f: () => { if (P().vibes < 3) return "Not enough Vibes to super like. The app shames you publicly."; G.gainVibes(-3); c.aff = 55; G.curTile().c = { kind: "monster", char: c }; return "**" + c.name + "** sprints over. “A SUPER LIKE? For ME?” (55% affection.)"; } },
+          { t: "❌ Swipe left", f: () => "You swipe left. Somewhere nearby, someone gasps. Then swipes left on you. Mutual." },
+        ];
+      },
+    },
+    {
+      id: "love_letter_found", w: 2, art: "emoji:💌",
+      t: "A pink envelope sits on the path. It has your name on it. In glitter pen.",
+      ch: [
+        { t: "Open it", f: () => {
+          const ro = G.S.romance;
+          G.giveItem("love_letter");
+          G.gainVibes(5);
+          if (ro && ro.admirers.length) { const a = R.pick(ro.admirers); return "It's from **" + a.name + "**! “I think about you a normal amount (constantly).” +5 Vibes."; }
+          return "It's from a secret admirer. It just says “hi :)” and has a doodle of you. It's flattering. +5 Vibes.";
+        } },
+        { t: "Leave it (could be a trap)", f: () => "You leave it. A goblin picks it up and reads it out loud. It was very romantic. Missed opportunity." },
+      ],
+    },
+    {
+      id: "matchmaker", w: 1.8, art: "emoji:💘",
+      t: "Cupid's Intern (a sleepy fairy with a tiny bow) offers matchmaking. “15 gold and I'll find you someone. No refunds. I'm unpaid.”",
+      ch: [
+        { t: "Pay 15 gold", f: () => {
+          if (!G.spend(15)) return "You can't afford love. Classic.";
+          const p = P();
+          const c = G.spawnHere(G.pickSpecies(G.curTile().b, G.levelAt(p.x, p.y)), "friendly");
+          c.aff = 50;
+          return "She shoots an arrow. It hits **" + c.name + "** the " + G.SPECIES[c.sp].n + ", who was just walking by. She's already blushing. (50% affection.)";
+        } },
+        { t: "“I'm fine being single”", f: () => { G.addEffect("glowup", 15); return "Self-love! Cupid's Intern respects it. You glow up a little."; } },
+      ],
+    },
+    {
+      id: "kiss_cam", w: 1.6, art: "emoji:🎥",
+      t: "A floating KISS CAM appears. It spotlights you… and a monster girl in a crowd that wasn't here a second ago.",
+      ch: [
+        { t: "Kiss her on the cheek", f: () => {
+          if (R.f() * 20 < G.stat("rizz") + 6) {
+            const p = P();
+            const c = G.spawnHere(G.pickSpecies(G.curTile().b, G.levelAt(p.x, p.y)), "friendly");
+            c.aff = 60;
+            G.addEffect("viral", 20);
+            return "The crowd goes WILD. **" + c.name + "** is blushing like crazy. She follows you. (60% affection. You went viral.)";
+          }
+          G.addEffect("cringe", 15);
+          return "She dodges. On camera. The crowd goes “oooooh”. Cringe forever.";
+        } },
+        { t: "Dab", f: () => { G.addEffect("cringe", 10); return "You dab. It's 2016 again. The crowd boos. The kiss cam leaves in disgust."; } },
+        { t: "Point at someone else", f: () => "The camera swings to a goblin and a mimic. They kiss. The crowd cheers. Love wins." },
+      ],
+    },
+    {
+      id: "rizz_off", w: 1.6, art: "emoji:😎",
+      t: "A rival adventurer blocks your path: Lady Chadwicka the Rizzler. “This biome ain't big enough for two people with this much rizz. RIZZ-OFF. Now.”",
+      ch: [
+        { t: "Accept the rizz-off", f: () => {
+          const me = G.stat("rizz") + G.stat("luck") / 2 + R.int(0, 10), her = 8 + P().level + R.int(0, 8);
+          if (me >= her) { G.gainGold(25); G.addEffect("viral", 20); G.gainXP(15); return "You drop a line so smooth the grass blushes. Chadwicka falls to her knees. “Teach me.” +25 gold. You went viral."; }
+          G.spend(Math.min(P().gold, 10));
+          G.addEffect("cringe", 15);
+          return "Chadwicka winks at a cloud and it rains roses. You lose. She takes 10 gold. “Better luck next time, babe.”";
+        } },
+        { t: "Decline", f: () => "“Thought so,” she says, and moonwalks away." },
+      ],
+    },
+    {
+      id: "serenade", w: 1.5, art: "emoji:🎻",
+      t: "A bard approaches. “I write love songs on commission. 10 gold. I can rhyme anything. Even 'goblin'.”",
+      ch: [
+        { t: "Commission a song (10 gold)", f: () => {
+          if (!G.spend(10)) return "You can't afford romance. The bard plays a sad violin for free.";
+          const c = G.S.comp;
+          if (c) { c.aff = Math.min(100, c.aff + 12); return "She plays “" + c.name + ", My Beloved”. " + c.name + " is in tears. +12 bond."; }
+          G.addEffect("courage", 20);
+          return "She sings about how you'll find love soon. You believe her. +Rizz for a while.";
+        } },
+        { t: "No thanks", f: () => "She plays Wonderwall at you anyway." },
+      ],
+    },
+    {
+      id: "fortune_cookie", w: 1.5, art: "emoji:🥠",
+      t: "A fortune cookie falls from the sky. Inside, a tiny note.",
+      f: () => {
+        const sp = R.pick(Object.keys(G.SPECIES).filter((k) => k !== "darkqueen"));
+        G.S.flags.soul = sp;
+        return "“Your soulmate is a " + G.SPECIES[sp].n.toLowerCase() + ".” (Flirting with " + G.SPECIES[sp].n.toLowerCase() + " girls is now easier.)";
+      },
+    },
+    {
+      id: "rose_path", w: 1.4, art: "emoji:🌹",
+      t: "A trail of rose petals leads off the path.",
+      ch: [
+        { t: "Follow the petals", f: () => {
+          G.giveItem("single_rose");
+          const ro = G.S.romance;
+          if (ro && ro.admirers.length) {
+            const a = R.pick(ro.admirers), p = P();
+            const c = G.makeChar(a.sp, { kind: "monster", level: G.levelAt(p.x, p.y), mood: "friendly", aff: 75, name: a.name, title: a.title, pers: a.pers });
+            c.look = a.look;
+            c.admirer = 1;
+            G.curTile().c = { kind: "monster", char: c };
+            return "At the end: **" + a.name + "**, holding a rose. “Surprise! I missed you.” She's right here.";
+          }
+          return "At the end: a single rose and a note: “for whoever finds this. be loved.” You take the rose.";
+        } },
+        { t: "Collect the petals for potpourri", f: () => { G.gainVibes(2); return "Your bag smells amazing now. +2 Vibes."; } },
+      ],
+    },
+    {
+      id: "ex_shows_up", w: 1.5, art: "emoji:💔", req: () => G.S.romance && G.S.romance.exes.length > 0,
+      t: "Your ex is here. With a new partner. Holding hands. Laughing at a joke YOU told first.",
+      chf: () => {
+        const e = R.pick(G.S.romance.exes);
+        return [
+          { t: "Say hi like a mature adult", f: () => { G.addEffect("glowup", 15); return "You say hi to **" + e.name + "**. It's civil. Growth! Glow up."; } },
+          { t: "Pretend you don't see her", f: () => { G.gainVibes(-2); return "You hide behind a bush. **" + e.name + "** saw you. Everyone saw you. -2 Vibes."; } },
+          { t: "Try to win her back", f: () => {
+            if (R.chance(0.3)) {
+              const p = P();
+              const c = G.makeChar(e.sp, { kind: "monster", level: G.levelAt(p.x, p.y), mood: "friendly", aff: 70, name: e.name });
+              G.curTile().c = { kind: "monster", char: c };
+              G.S.romance.exes = G.S.romance.exes.filter((x) => x !== e);
+              return "**" + e.name + "** drops her new partner on the spot. “Okay. ONE more chance.” She's here. (70% affection.)";
+            }
+            G.addEffect("sad", 15);
+            return "**" + e.name + "** laughs. Not with you. At you. Big sad.";
+          } },
+        ];
+      },
+    },
   ];
 })(window.G);
