@@ -35,11 +35,11 @@
 
   /* ================= DATING-APP PROFILES ================= */
   G.AGES = {
-    goblin: "22 (goblin years)", vampire: "612", orc: "27", slime: "3 weeks", harpy: "24", lamia: "29", mimic: "unknown, she's a box", ghost: "dead since 1987",
+    goblin: "22 (goblin years)", vampire: "612", orc: "27", slime: "24 (she thinks)", harpy: "24", lamia: "29", mimic: "unknown, she's a box", ghost: "dead since 1987",
     werewolf: "26 (or 4 in dog years)", medusa: "2,500", darkelf: "340", dragon: "900 (24 in dragon years)", mushroom: "she's a fungus, it's complicated", skeleton: "rude to ask",
-    zombie: "28 + 40 undead", fairy: "19 (fairy years)", kobold: "15 (kobold adult)", imp: "666 (she thinks that's funny)", arachne: "31", siren: "25", minotaur: "28",
+    zombie: "28 + 40 undead", fairy: "27 (fairy years)", kobold: "34 (kobold years)", imp: "666 (she thinks that's funny)", arachne: "31", siren: "25", minotaur: "28",
     witch: "300 (looks 29, skincare)", troll: "online since 2009", gargoyle: "800", banshee: "unclear, she's been screaming since 1300", kitsune: "1,000 (looks 23)", frost: "4 meters",
-    lich: "3,000. She's tired.", cyclops: "26", beegirl: "2 months (old for a bee)", elf: "400", mousegirl: "21", sphinx: "4,000", dryad: "300 (tree rings)", darkqueen: "None of your business",
+    lich: "3,000. She's tired.", cyclops: "26", beegirl: "26", elf: "400", mousegirl: "21", sphinx: "4,000", dryad: "300 (tree rings)", darkqueen: "None of your business",
   };
   G.PROFILE = {
     signs: ["Aries ♈", "Taurus ♉", "Gemini ♊ (be careful)", "Cancer ♋", "Leo ♌", "Virgo ♍", "Libra ♎", "Scorpio ♏ (run)", "Sagittarius ♐", "Capricorn ♑", "Aquarius ♒", "Pisces ♓", "Ophiuchus (she won't stop talking about it)"],

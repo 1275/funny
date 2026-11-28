@@ -2323,40 +2323,40 @@ window.G = window.G || {};
 
   /* Species style: body builds, held items and date taste per species. */
   G.SPECIES_STYLE = {
-    goblin: { builds: ["petite", "petite", "soft", "regular"], holds: ["snack", "rock", "coin", "spoon"], dates: ["chaotic"] },
-    vampire: { builds: ["tall", "regular", "tall"], holds: ["rose", "goblet", "book", "fan"], dates: ["fancy", "spooky"] },
-    orc: { builds: ["athletic", "athletic", "soft", "tall"], holds: ["dumbbell", "shaker", "kettlebell", "axe"], dates: ["active"] },
+    goblin: { builds: ["petite", "petite", "soft", "regular", "stocky"], holds: ["snack", "rock", "coin", "spoon"], dates: ["chaotic"] },
+    vampire: { builds: ["tall", "regular", "tall", "curvy"], holds: ["rose", "goblet", "book", "fan"], dates: ["fancy", "spooky"] },
+    orc: { builds: ["athletic", "athletic", "soft", "tall", "stocky"], holds: ["dumbbell", "shaker", "kettlebell", "axe"], dates: ["active"] },
     slime: { builds: ["soft", "petite", "regular"], holds: ["boba", "snack", null], dates: ["cozy", "chaotic"] },
     harpy: { builds: ["regular", "petite", "athletic"], holds: ["spoon", "coin", "snack"], dates: ["active", "chaotic"] },
-    lamia: { builds: ["regular", "tall", "soft"], holds: ["mirror", "fan", "boba"], dates: ["cozy", "fancy"] },
-    mimic: { builds: ["regular", "petite"], holds: ["coin", "key", "snack"], dates: ["chaotic", "fancy"] },
-    ghost: { builds: ["regular", "petite", "tall"], holds: ["phone", "candle", null], dates: ["spooky", "cozy"] },
-    werewolf: { builds: ["athletic", "regular", "soft"], holds: ["bone", "snack", "dumbbell"], dates: ["active"] },
-    medusa: { builds: ["tall", "regular"], holds: ["mirror", "goblet", "book"], dates: ["fancy", "spooky"] },
-    darkelf: { builds: ["tall", "athletic", "regular"], holds: ["book", "dagger", "goblet"], dates: ["nerdy", "spooky"] },
-    dragon: { builds: ["tall", "athletic", "soft"], holds: ["coin", "goblet", "coffee"], dates: ["fancy", "active"] },
-    mushroom: { builds: ["petite", "soft", "regular"], holds: ["shroom", "snack", null], dates: ["cozy", "chaotic"] },
-    skeleton: { builds: ["regular", "tall", "petite"], holds: ["trumpet", "bone", "coffee"], dates: ["spooky", "chaotic"] },
-    zombie: { builds: ["regular", "soft"], holds: ["coffee", "book", "bone"], dates: ["spooky", "nerdy"] },
+    lamia: { builds: ["regular", "tall", "soft", "curvy"], holds: ["mirror", "fan", "boba"], dates: ["cozy", "fancy"] },
+    mimic: { builds: ["regular", "petite", "curvy"], holds: ["coin", "key", "snack"], dates: ["chaotic", "fancy"] },
+    ghost: { builds: ["regular", "petite", "tall", "lanky"], holds: ["phone", "candle", null], dates: ["spooky", "cozy"] },
+    werewolf: { builds: ["athletic", "regular", "soft", "stocky"], holds: ["bone", "snack", "dumbbell"], dates: ["active"] },
+    medusa: { builds: ["tall", "regular", "curvy"], holds: ["mirror", "goblet", "book"], dates: ["fancy", "spooky"] },
+    darkelf: { builds: ["tall", "athletic", "regular", "curvy", "lanky"], holds: ["book", "dagger", "goblet"], dates: ["nerdy", "spooky"] },
+    dragon: { builds: ["tall", "athletic", "soft", "curvy"], holds: ["coin", "goblet", "coffee"], dates: ["fancy", "active"] },
+    mushroom: { builds: ["petite", "soft", "regular", "stocky"], holds: ["shroom", "snack", null], dates: ["cozy", "chaotic"] },
+    skeleton: { builds: ["regular", "tall", "petite", "lanky"], holds: ["trumpet", "bone", "coffee"], dates: ["spooky", "chaotic"] },
+    zombie: { builds: ["regular", "soft", "lanky"], holds: ["coffee", "book", "bone"], dates: ["spooky", "nerdy"] },
     fairy: { builds: ["petite", "regular"], holds: ["wand", "flower", "boba"], dates: ["cozy"] },
-    kobold: { builds: ["petite"], holds: ["pickaxe", "candle", "coin"], dates: ["active", "chaotic"] },
+    kobold: { builds: ["petite", "stocky"], holds: ["pickaxe", "candle", "coin"], dates: ["active", "chaotic"] },
     imp: { builds: ["petite", "regular"], holds: ["pitchfork", "snack", "candle"], dates: ["chaotic"] },
-    arachne: { builds: ["regular", "tall"], holds: ["yarn", "book", "coffee"], dates: ["nerdy", "cozy"] },
-    siren: { builds: ["regular", "tall"], holds: ["mic", "mirror", "fork"], dates: ["fancy", "active"] },
-    minotaur: { builds: ["athletic", "soft", "tall"], holds: ["dumbbell", "kettlebell", "shaker", "axe"], dates: ["active"] },
-    witch: { builds: ["regular", "tall", "petite", "soft"], holds: ["wand", "book", "crystal", "broom"], dates: ["spooky", "nerdy"] },
-    troll: { builds: ["soft", "athletic", "tall"], holds: ["phone", "club", "snack"], dates: ["chaotic"] },
-    gargoyle: { builds: ["athletic", "regular"], holds: ["book", null], dates: ["spooky", "cozy"] },
-    banshee: { builds: ["tall", "regular"], holds: ["mic", "rose", null], dates: ["spooky", "fancy"] },
-    kitsune: { builds: ["regular", "tall", "petite"], holds: ["fan", "tofu", "candle"], dates: ["fancy", "chaotic"] },
-    frost: { builds: ["tall", "soft", "athletic"], holds: ["mug", "snowball", "axe"], dates: ["cozy", "active"] },
-    lich: { builds: ["tall", "regular"], holds: ["staff", "book", "goblet"], dates: ["nerdy", "spooky"] },
-    cyclops: { builds: ["soft", "athletic", "tall"], holds: ["rock", "telescope", "snack"], dates: ["active", "nerdy"] },
-    beegirl: { builds: ["petite", "regular"], holds: ["honey", "flower", "boba"], dates: ["cozy", "active"] },
-    elf: { builds: ["tall", "regular"], holds: ["lute", "book", "bow"], dates: ["nerdy", "cozy"] },
-    mousegirl: { builds: ["petite", "petite", "regular"], holds: ["cheese", "snack", "bread"], dates: ["cozy"] },
-    sphinx: { builds: ["regular", "tall", "athletic"], holds: ["scroll", "book", "yarn"], dates: ["nerdy", "fancy"] },
-    dryad: { builds: ["tall", "regular", "soft"], holds: ["watering", "flower", "bouquet"], dates: ["cozy"] },
+    arachne: { builds: ["regular", "tall", "lanky"], holds: ["yarn", "book", "coffee"], dates: ["nerdy", "cozy"] },
+    siren: { builds: ["regular", "tall", "curvy"], holds: ["mic", "mirror", "fork"], dates: ["fancy", "active"] },
+    minotaur: { builds: ["athletic", "soft", "tall", "curvy", "stocky"], holds: ["dumbbell", "kettlebell", "shaker", "axe"], dates: ["active"] },
+    witch: { builds: ["regular", "tall", "petite", "soft", "curvy"], holds: ["wand", "book", "crystal", "broom"], dates: ["spooky", "nerdy"] },
+    troll: { builds: ["soft", "athletic", "tall", "stocky"], holds: ["phone", "club", "snack"], dates: ["chaotic"] },
+    gargoyle: { builds: ["athletic", "regular", "stocky"], holds: ["book", null], dates: ["spooky", "cozy"] },
+    banshee: { builds: ["tall", "regular", "lanky"], holds: ["mic", "rose", null], dates: ["spooky", "fancy"] },
+    kitsune: { builds: ["regular", "tall", "petite", "curvy"], holds: ["fan", "tofu", "candle"], dates: ["fancy", "chaotic"] },
+    frost: { builds: ["tall", "soft", "athletic", "stocky"], holds: ["mug", "snowball", "axe"], dates: ["cozy", "active"] },
+    lich: { builds: ["tall", "regular", "lanky"], holds: ["staff", "book", "goblet"], dates: ["nerdy", "spooky"] },
+    cyclops: { builds: ["soft", "athletic", "tall", "stocky"], holds: ["rock", "telescope", "snack"], dates: ["active", "nerdy"] },
+    beegirl: { builds: ["petite", "regular", "curvy"], holds: ["honey", "flower", "boba"], dates: ["cozy", "active"] },
+    elf: { builds: ["tall", "regular", "lanky"], holds: ["lute", "book", "bow"], dates: ["nerdy", "cozy"] },
+    mousegirl: { builds: ["petite", "petite", "regular", "curvy"], holds: ["cheese", "snack", "bread"], dates: ["cozy"] },
+    sphinx: { builds: ["regular", "tall", "athletic", "curvy"], holds: ["scroll", "book", "yarn"], dates: ["nerdy", "fancy"] },
+    dryad: { builds: ["tall", "regular", "soft", "curvy"], holds: ["watering", "flower", "bouquet"], dates: ["cozy"] },
     darkqueen: { builds: ["tall"], holds: ["scepter"], dates: ["fancy", "spooky"] },
   };
 
@@ -2420,11 +2420,11 @@ window.G = window.G || {};
 
   /* ================= DATING-APP PROFILES ================= */
   G.AGES = {
-    goblin: "22 (goblin years)", vampire: "612", orc: "27", slime: "3 weeks", harpy: "24", lamia: "29", mimic: "unknown, she's a box", ghost: "dead since 1987",
+    goblin: "22 (goblin years)", vampire: "612", orc: "27", slime: "24 (she thinks)", harpy: "24", lamia: "29", mimic: "unknown, she's a box", ghost: "dead since 1987",
     werewolf: "26 (or 4 in dog years)", medusa: "2,500", darkelf: "340", dragon: "900 (24 in dragon years)", mushroom: "she's a fungus, it's complicated", skeleton: "rude to ask",
-    zombie: "28 + 40 undead", fairy: "19 (fairy years)", kobold: "15 (kobold adult)", imp: "666 (she thinks that's funny)", arachne: "31", siren: "25", minotaur: "28",
+    zombie: "28 + 40 undead", fairy: "27 (fairy years)", kobold: "34 (kobold years)", imp: "666 (she thinks that's funny)", arachne: "31", siren: "25", minotaur: "28",
     witch: "300 (looks 29, skincare)", troll: "online since 2009", gargoyle: "800", banshee: "unclear, she's been screaming since 1300", kitsune: "1,000 (looks 23)", frost: "4 meters",
-    lich: "3,000. She's tired.", cyclops: "26", beegirl: "2 months (old for a bee)", elf: "400", mousegirl: "21", sphinx: "4,000", dryad: "300 (tree rings)", darkqueen: "None of your business",
+    lich: "3,000. She's tired.", cyclops: "26", beegirl: "26", elf: "400", mousegirl: "21", sphinx: "4,000", dryad: "300 (tree rings)", darkqueen: "None of your business",
   };
   G.PROFILE = {
     signs: ["Aries ♈", "Taurus ♉", "Gemini ♊ (be careful)", "Cancer ♋", "Leo ♌", "Virgo ♍", "Libra ♎", "Scorpio ♏ (run)", "Sagittarius ♐", "Capricorn ♑", "Aquarius ♒", "Pisces ♓", "Ophiuchus (she won't stop talking about it)"],
@@ -3242,28 +3242,92 @@ window.G = window.G || {};
      athletic, soft). The head layer sits on the shoulders.
      Coordinates: body x 0..200, feet at y=236, shoulders y=118.
      ========================================================= */
+  /* Body builds. Each build is a set of proportions:
+     by = body height, hs = head size, aw = arm thickness,
+     sw = shoulders, bust, wst = waist, hip = hips, thigh = thighs.
+     Every girl also gets a little random variation (look.prop). */
   const BUILDS = {
-    regular: { bx: 1, by: 1, hs: 1, aw: 10 },
-    petite: { bx: 0.9, by: 0.8, hs: 1.14, aw: 9 },
-    tall: { bx: 0.95, by: 1.16, hs: 0.95, aw: 9.5 },
-    athletic: { bx: 1.12, by: 1.04, hs: 0.98, aw: 12.5, abs: true },
-    soft: { bx: 1.2, by: 0.97, hs: 1.03, aw: 12.5 },
+    regular: { by: 1, hs: 1, aw: 10, sw: 1, bust: 0.5, wst: 1, hip: 1.05, thigh: 1 },
+    petite: { by: 0.84, hs: 1.08, aw: 9, sw: 0.93, bust: 0.35, wst: 0.95, hip: 1, thigh: 0.95 },
+    tall: { by: 1.15, hs: 0.95, aw: 9.5, sw: 1, bust: 0.45, wst: 0.95, hip: 1.05, thigh: 1 },
+    athletic: { by: 1.04, hs: 0.98, aw: 12, sw: 1.14, bust: 0.4, wst: 1.02, hip: 1.05, thigh: 1.15, abs: true },
+    soft: { by: 0.97, hs: 1.03, aw: 12.5, sw: 1.1, bust: 0.85, wst: 1.32, hip: 1.3, thigh: 1.32 },
+    curvy: { by: 1, hs: 1, aw: 10.5, sw: 1, bust: 0.8, wst: 0.92, hip: 1.3, thigh: 1.2 },
+    lanky: { by: 1.12, hs: 0.94, aw: 8.5, sw: 0.95, bust: 0.25, wst: 0.9, hip: 0.97, thigh: 0.9 },
+    stocky: { by: 0.9, hs: 1.04, aw: 12.5, sw: 1.18, bust: 0.6, wst: 1.15, hip: 1.12, thigh: 1.25 },
   };
   A.BUILDS = BUILDS;
   const r1 = (v) => Math.round(v * 10) / 10;
+  /* Landmarks as half-widths from the center line (x = 100). */
+  function shape(L) {
+    const B = BUILDS[L.build] || BUILDS.regular;
+    const P = L.prop || {};
+    const v = (k) => (P[k] != null ? P[k] : B[k]);
+    const S = 21 * v("sw"), bust = G.clamp(v("bust"), 0, 1), W = 15.5 * v("wst"), H = 21.5 * v("hip"), th = 6.4 * v("thigh");
+    const Bw = S - 1 + bust * 2.6;
+    const lc = Math.max(th + 0.6, 4 + H * 0.2);
+    return { S, Bw, W, H, th, lc, bust, thigh: v("thigh"), sl: r1(100 - S + 3), sr: r1(100 + S - 3) };
+  }
   function geo(L) {
     const B = BUILDS[L.build] || BUILDS.regular;
     const sy = 236 - 118 * B.by;
     return {
       B, sy,
-      body: "translate(100 236) scale(" + B.bx + " " + B.by + ") translate(-100 -236)",
+      body: "translate(100 236) scale(1 " + B.by + ") translate(-100 -236)",
       head: "translate(100 " + r1(sy) + ") scale(" + B.hs + ") translate(-100 -118)",
-      bg: (x, y) => [r1(100 + (x - 100) * B.bx), r1(236 - (236 - y) * B.by)],
+      bg: (x, y) => [r1(x), r1(236 - (236 - y) * B.by)],
       hg: (x, y) => [r1(100 + (x - 100) * B.hs), r1(sy + (y - 118) * B.hs)],
-      gb: (x, y) => [r1(100 + (x - 100) / B.bx), r1(236 - (236 - y) / B.by)],
+      gb: (x, y) => [r1(x), r1(236 - (236 - y) / B.by)],
     };
   }
   A.headY = (L) => geo(L).hg(100, 78)[1];
+
+  /* Torso outline: shoulders, chest, waist, hips. Clothes are clipped to it. */
+  function silPath(K, legal) {
+    const l = (x) => r1(100 - x), r = (x) => r1(100 + x);
+    const top = "M" + l(K.S) + " 121 Q100 112 " + r(K.S) + " 121 C" + r(K.S + 1.5) + " 124 " + r(K.Bw + 0.5) + " 127 " + r(K.Bw) + " 133 C" + r(K.Bw - 0.5) + " 140 " + r(K.W + 1) + " 142 " + r(K.W) + " 150 C" + r(K.W - 0.5) + " 158 " + r(K.H) + " 160 " + r(K.H) + " 170";
+    const up = " L" + l(K.H) + " 170 C" + l(K.H) + " 160 " + l(K.W - 0.5) + " 158 " + l(K.W) + " 150 C" + l(K.W + 1) + " 142 " + l(K.Bw - 0.5) + " 140 " + l(K.Bw) + " 133 C" + l(K.Bw + 0.5) + " 127 " + l(K.S + 1.5) + " 124 " + l(K.S) + " 121Z";
+    if (!legal) return top + " L" + r(K.H) + " 172 L" + l(K.H) + " 172" + up;
+    // hips flow down into the thighs, with a small gap between the legs
+    const hw = legHW(200, K), out = K.lc + hw, inn = Math.max(0.5, K.lc - hw);
+    return top + " C" + r(K.H) + " 182 " + r(out + 1) + " 192 " + r(out) + " 200 L" + r(inn) + " 200 L100 188 L" + l(inn) + " 200 L" + l(out) + " 200 C" + l(out + 1) + " 192 " + l(K.H) + " 182 " + l(K.H) + " 170" + up.replace(" L" + l(K.H) + " 170", "");
+  }
+  /* A skirt from the waist, over the hips, out to the hem. */
+  function skirtPath(K, hemY, flare, jag) {
+    const l = (x) => r1(100 - x), r = (x) => r1(100 + x);
+    const hw = Math.max(K.H + flare, K.W + 8);
+    let hem = "";
+    if (jag) {
+      const n = 8;
+      for (let i = 0; i <= n; i++) hem += " L" + r1(100 + hw - (2 * hw * i) / n) + " " + (hemY + (i % 2 ? 9 : 0));
+    } else hem = " L" + r(hw) + " " + hemY + " Q100 " + (hemY + 8) + " " + l(hw) + " " + hemY;
+    return "M" + r(K.W) + " 150 C" + r(K.W + 1) + " 158 " + r(K.H + 1) + " 162 " + r(K.H + 1) + " 170" + hem + " L" + l(K.H + 1) + " 170 C" + l(K.H + 1) + " 162 " + l(K.W + 1) + " 158 " + l(K.W) + " 150Z";
+  }
+  /* Leg half-width at height y: thigh → knee → ankle. */
+  function legHW(y, K) {
+    const knee = 4.9 * Math.sqrt(K.thigh), ank = 3.4;
+    if (y <= 184) return K.th;
+    if (y <= 212) return K.th + ((knee - K.th) * (y - 184)) / 28;
+    return knee + (ank - knee) * Math.min(1, (y - 212) / 18);
+  }
+  function legShape(lx, y1, y2, wd, K) {
+    const ym = (y1 + y2) / 2;
+    const a = legHW(y1, K) + wd, b = legHW(ym, K) + wd, c = legHW(y2, K) + wd;
+    const lean = (lx < 100 ? 1 : -1) * 1.5 * ((y2 - 176) / 55);
+    const mx = lx + lean * 0.5, ex = lx + lean;
+    return "M" + r1(lx - a) + " " + y1 + " Q" + r1(mx - b) + " " + ym + " " + r1(ex - c) + " " + y2 + " L" + r1(ex + c) + " " + y2 + " Q" + r1(mx + b) + " " + ym + " " + r1(lx + a) + " " + y1 + "Z";
+  }
+  /* Clothed bust: a soft under-curve and a little highlight on the fabric. Cartoon, covered, nothing more. */
+  function bustLines(K, col, op) {
+    if (K.bust < 0.12) return "";
+    const b = K.bust, x1 = K.Bw - 2.5, cy = 136 + b * 3.2, ey = 132.5 + b * 2.2, hx = K.Bw * 0.46, rx = r1(4.5 + b * 3), ry = r1(2.6 + b * 1.6);
+    const side = (s) => "M" + r1(100 + s * x1) + " 130.5 Q" + r1(100 + s * K.Bw * 0.5) + " " + r1(cy) + " " + r1(100 + s * 1.5) + " " + r1(ey);
+    const shadeSide = (s) => "M" + r1(100 + s * x1) + " 130.5 Q" + r1(100 + s * K.Bw * 0.5) + " " + r1(cy) + " " + r1(100 + s * 1.5) + " " + r1(ey) + " Q" + r1(100 + s * K.Bw * 0.5) + " " + r1(cy + 2.5 + b) + " " + r1(100 + s * x1) + " 131.5Z";
+    const o = op || 0.65;
+    return '<path d="' + shadeSide(-1) + " " + shadeSide(1) + '" fill="' + col + '" opacity="' + r1(o * 0.45) + '"/>' +
+      '<path d="' + side(-1) + " " + side(1) + '" stroke="' + col + '" stroke-width="1.7" fill="none" stroke-linecap="round" opacity="' + o + '"/>' +
+      '<ellipse cx="' + r1(100 - hx) + '" cy="128.5" rx="' + rx + '" ry="' + ry + '" fill="#fff" opacity=".2"/><ellipse cx="' + r1(100 + hx) + '" cy="128.5" rx="' + rx + '" ry="' + ry + '" fill="#fff" opacity=".2"/>';
+  }
 
   function pickPose(L, mood) {
     if (mood === "hostile") return L.pose === "flex" ? "flex" : "fists";
@@ -3273,26 +3337,30 @@ window.G = window.G || {};
     if (mood === "friendly" && (!L.pose || L.pose === "down")) return "wave";
     return L.pose || "down";
   }
-  function poseOf(name, g, body) {
-    const P = { la: "M82 124 Q70 150 70 176", ra: "M118 124 Q130 150 130 176", lh: [70, 178], rh: [130, 178], side: "l" };
+  /* Arm paths start at her real shoulders, hands land beside her real hips. */
+  function poseOf(name, g, body, K) {
+    const n = r1, sl = K.sl, sr = K.sr;
+    const ax = n(100 - Math.max(K.S + 9, K.H + 6)), bx = n(200 - ax);
+    const hl = n(100 - K.W - 3);
+    const P = { la: "M" + sl + " 124 Q" + ax + " 150 " + ax + " 176", ra: "M" + sr + " 124 Q" + bx + " 150 " + bx + " 176", lh: [ax, 178], rh: [bx, 178], side: "l" };
     const tgt = (x, y) => { const q = g.hg(x, y); return g.gb(q[0], q[1]); };
     const to = (p) => p[0] + " " + p[1];
     switch (name) {
-      case "wave": P.ra = "M118 124 Q140 110 138 86"; P.rh = [138, 84]; break;
-      case "fists": P.la = "M82 124 Q62 140 80 152"; P.lh = [80, 152]; P.ra = "M118 124 Q138 140 120 152"; P.rh = [120, 152]; P.side = null; break;
-      case "hip": P.la = "M82 124 L63 146 L79 160"; P.lh = [79, 160]; P.side = "r"; break;
-      case "flex": P.la = "M82 124 L63 146 L79 160"; P.lh = [79, 160]; P.ra = "M118 124 L146 121 L145 94"; P.rh = [145, 92]; P.side = "r"; P.bicep = [134, 117]; break;
-      case "cross": P.la = "M82 124 Q76 150 114 146"; P.lh = [114, 146]; P.ra = "M118 124 Q124 154 86 150"; P.rh = [86, 150]; P.side = null; break;
-      case "shy": P.la = "M82 124 Q78 156 96 168"; P.lh = [96, 168]; P.ra = "M118 124 Q122 156 104 168"; P.rh = [104, 168]; P.side = "both"; break;
-      case "hold": P.la = "M82 124 Q72 152 94 158"; P.lh = [94, 158]; P.ra = "M118 124 Q128 152 106 158"; P.rh = [106, 158]; P.side = "both"; break;
-      case "heart": P.la = "M82 124 Q70 146 95 150"; P.lh = [95, 150]; P.ra = "M118 124 Q130 146 105 150"; P.rh = [105, 150]; P.side = null; break;
-      case "peace": { const t = tgt(130, 98); P.ra = "M118 124 Q142 134 " + to(t); P.rh = t; P.v = 1; break; }
-      case "point": { const t = tgt(136, 94); P.ra = "M118 124 Q144 128 " + to(t); P.rh = t; P.finger = 1; break; }
-      case "kiss": { const t = tgt(113, 104); P.ra = "M118 124 Q138 132 " + to(t); P.rh = t; P.kiss = 1; break; }
-      case "selfie": P.ra = "M118 124 Q150 110 143 74"; P.rh = [143, 72]; P.side = "r"; break;
-      case "hurt": case "dizzy": P.la = "M82 124 Q60 126 52 108"; P.lh = [52, 106]; P.ra = "M118 124 Q140 126 148 108"; P.rh = [148, 106]; P.side = null; break;
+      case "wave": P.ra = "M" + sr + " 124 Q" + n(sr + 22) + " 110 " + n(sr + 20) + " 86"; P.rh = [n(sr + 20), 84]; break;
+      case "fists": P.la = "M" + sl + " 124 Q" + n(sl - 20) + " 140 " + n(sl - 2) + " 152"; P.lh = [n(sl - 2), 152]; P.ra = "M" + sr + " 124 Q" + n(sr + 20) + " 140 " + n(sr + 2) + " 152"; P.rh = [n(sr + 2), 152]; P.side = null; break;
+      case "hip": P.la = "M" + sl + " 124 L" + n(sl - 19) + " 146 L" + hl + " 160"; P.lh = [hl, 160]; P.side = "r"; break;
+      case "flex": P.la = "M" + sl + " 124 L" + n(sl - 19) + " 146 L" + hl + " 160"; P.lh = [hl, 160]; P.ra = "M" + sr + " 124 L" + n(sr + 28) + " 121 L" + n(sr + 27) + " 94"; P.rh = [n(sr + 27), 92]; P.side = "r"; P.bicep = [n(sr + 16), 117]; break;
+      case "cross": P.la = "M" + sl + " 124 Q" + n(sl - 6) + " 150 " + n(sr - 4) + " 146"; P.lh = [n(sr - 4), 146]; P.ra = "M" + sr + " 124 Q" + n(sr + 6) + " 154 " + n(sl + 4) + " 150"; P.rh = [n(sl + 4), 150]; P.side = null; break;
+      case "shy": P.la = "M" + sl + " 124 Q" + n(sl - 4) + " 156 96 168"; P.lh = [96, 168]; P.ra = "M" + sr + " 124 Q" + n(sr + 4) + " 156 104 168"; P.rh = [104, 168]; P.side = "both"; break;
+      case "hold": P.la = "M" + sl + " 124 Q" + n(sl - 10) + " 152 94 158"; P.lh = [94, 158]; P.ra = "M" + sr + " 124 Q" + n(sr + 10) + " 152 106 158"; P.rh = [106, 158]; P.side = "both"; break;
+      case "heart": P.la = "M" + sl + " 124 Q" + n(sl - 12) + " 146 95 150"; P.lh = [95, 150]; P.ra = "M" + sr + " 124 Q" + n(sr + 12) + " 146 105 150"; P.rh = [105, 150]; P.side = null; break;
+      case "peace": { const t = tgt(130, 98); P.ra = "M" + sr + " 124 Q" + n(sr + 24) + " 134 " + to(t); P.rh = t; P.v = 1; break; }
+      case "point": { const t = tgt(136, 94); P.ra = "M" + sr + " 124 Q" + n(sr + 26) + " 128 " + to(t); P.rh = t; P.finger = 1; break; }
+      case "kiss": { const t = tgt(113, 104); P.ra = "M" + sr + " 124 Q" + n(sr + 20) + " 132 " + to(t); P.rh = t; P.kiss = 1; break; }
+      case "selfie": P.ra = "M" + sr + " 124 Q" + n(sr + 32) + " 110 " + n(sr + 25) + " 74"; P.rh = [n(sr + 25), 72]; P.side = "r"; break;
+      case "hurt": case "dizzy": P.la = "M" + sl + " 124 Q" + n(sl - 22) + " 126 " + n(sl - 30) + " 108"; P.lh = [n(sl - 30), 106]; P.ra = "M" + sr + " 124 Q" + n(sr + 22) + " 126 " + n(sr + 30) + " 108"; P.rh = [n(sr + 30), 106]; P.side = null; break;
     }
-    if (body === "mimic" && (name === "down" || name === "fists")) { P.la = "M82 124 Q66 150 64 166"; P.lh = [64, 168]; P.ra = "M118 124 Q134 150 136 166"; P.rh = [136, 168]; }
+    if (body === "mimic" && (name === "down" || name === "fists")) { P.la = "M" + sl + " 124 Q" + n(sl - 16) + " 150 64 166"; P.lh = [64, 168]; P.ra = "M" + sr + " 124 Q" + n(sr + 16) + " 150 136 166"; P.rh = [136, 168]; }
     return P;
   }
 
@@ -3383,7 +3451,8 @@ window.G = window.G || {};
     const ac = L.accent || shade(oc, 0.45);
     const tc = L.tailColor || shade(sk, -0.1);
     const wc = L.wingColor || (ex.has("wings-dragon") ? tc : "#3b2a4a");
-    const P = poseOf(pickPose(L, mood), g, body);
+    const K = shape(L);
+    const P = poseOf(pickPose(L, mood), g, body, K);
     const legal = body === "normal" || body === "float";
     let pat = null;
     if (L.pattern) { defs += patternDef(uid + "p", L.pattern, oc); pat = "url(#" + uid + "p)"; }
@@ -3431,42 +3500,43 @@ window.G = window.G || {};
     backHead += hairBack(L.style, hc, hcD, sk);
     if (ex.has("collar")) backHead += mir('<path d="M78 116 L58 74 L66 72 L90 108Z" fill="#1a1220"/><path d="M78 114 L62 78 L68 77 L88 108Z" fill="#7a0f2a"/>');
 
-    /* ----- LEGS, PANTS, SHOES ----- */
-    const shoeC = L.shoeColor || shade(oc, -0.45);
-    const legs = '<rect x="86" y="194" width="11" height="38" rx="5" fill="' + sk + '"/><rect x="103" y="194" width="11" height="38" rx="5" fill="' + sk + '"/>';
-    function socks() {
-      if (L.socks === "striped") return '<g><rect x="86" y="204" width="11" height="24" fill="#fff"/><rect x="103" y="204" width="11" height="24" fill="#fff"/><path d="M86 208 h11 M86 214 h11 M86 220 h11 M103 208 h11 M103 214 h11 M103 220 h11" stroke="' + (L.accent || "#ff5c8a") + '" stroke-width="3"/></g>';
-      if (L.socks === "white") return '<rect x="86" y="210" width="11" height="18" fill="#fff"/><rect x="103" y="210" width="11" height="18" fill="#fff"/>';
-      return "";
-    }
-    function shoes() {
-      const s = L.shoes;
-      if (s === "sneakers") return mir('<path d="M80 234 Q80 224 88 224 L96 224 Q99 226 99 230 L99 235 L80 235Z" fill="#fff" stroke="#adb5bd" stroke-width="1"/><path d="M80 233 L99 233" stroke="' + (L.accent || "#ff5c8a") + '" stroke-width="2.5"/><path d="M86 228 Q90 226 94 229" stroke="' + (L.accent || "#ff5c8a") + '" stroke-width="1.6" fill="none"/>');
-      if (s === "boots") return mir('<path d="M85 206 L98 206 L98 228 Q99 236 92 236 L80 236 Q80 230 85 228Z" fill="' + (L.bootColor || "#3d2b1f") + '"/><path d="M85 210 L98 210" stroke="' + shade(L.bootColor || "#3d2b1f", 0.25) + '" stroke-width="2"/>');
-      if (s === "heels") return mir('<path d="M83 236 Q82 228 90 228 L98 230 L98 236Z" fill="' + (L.lip || "#e63946") + '"/><path d="M96 236 L97 240" stroke="' + (L.lip || "#e63946") + '" stroke-width="2"/>');
-      return '<ellipse cx="90" cy="233" rx="9" ry="5" fill="' + shoeC + '"/><ellipse cx="110" cy="233" rx="9" ry="5" fill="' + shoeC + '"/>';
-    }
+    /* ----- LEGS, PANTS, SHOES (shaped by her proportions) ----- */
     const O = L.outfit;
+    const lxL = r1(100 - K.lc), lxR = r1(100 + K.lc);
+    const footL = r1(lxL + 1.5);
+    const shoeC = L.shoeColor || shade(oc, -0.45);
+    const lpx = (x) => r1(100 - x), rpx = (x) => r1(100 + x);
+    const legPair = (y1, y2, wd, fill) => '<path d="' + legShape(lxL, y1, y2, wd, K) + '" fill="' + fill + '"/><path d="' + legShape(lxR, y1, y2, wd, K) + '" fill="' + fill + '"/>';
+    const PANTS = { tunic: [ocD, 210, 1.6, 160], suit: ["#2b2d42", 229, 1.6, 160], crop: [shade(oc, -0.35), 194, 2.2, 152], sport: [L.legColor || "#2b2d42", 229, 0.5, 148], track: [oc, 229, 2.4, 150], jacket: ["#3a5a9a", 228, 1.4, 152], overalls: [oc, 222, 2, 150] };
+    const PT = PANTS[O];
+    function socks() {
+      if (!L.socks) return "";
+      const one = (x) => '<rect x="' + r1(x - 4.9) + '" y="206" width="9.8" height="23" rx="2" fill="#fff"/>' + (L.socks === "striped" ? '<path d="M' + r1(x - 4.9) + " 210 h9.8 M" + r1(x - 4.9) + " 216 h9.8 M" + r1(x - 4.9) + ' 222 h9.8" stroke="' + (L.accent || "#ff5c8a") + '" stroke-width="3"/>' : "");
+      return one(lxL + 0.9) + one(lxR - 0.9);
+    }
+    function shoe(fx) {
+      const s = L.shoes, f = (v) => r1(v);
+      if (s === "sneakers") return '<path d="M' + f(fx - 9.5) + " 234 Q" + f(fx - 9.5) + " 224 " + f(fx - 1.5) + " 224 L" + f(fx + 6.5) + " 224 Q" + f(fx + 9.5) + " 226 " + f(fx + 9.5) + " 230 L" + f(fx + 9.5) + " 235 L" + f(fx - 9.5) + ' 235Z" fill="#fff" stroke="#adb5bd" stroke-width="1"/><path d="M' + f(fx - 9.5) + " 233 L" + f(fx + 9.5) + ' 233" stroke="' + (L.accent || "#ff5c8a") + '" stroke-width="2.5"/><path d="M' + f(fx - 3.5) + " 228 Q" + f(fx + 0.5) + " 226 " + f(fx + 4.5) + ' 229" stroke="' + (L.accent || "#ff5c8a") + '" stroke-width="1.6" fill="none"/>';
+      if (s === "boots") { const w = legHW(206, K) + 1.2, bc = L.bootColor || "#3d2b1f"; return '<path d="M' + f(fx - w) + " 204 L" + f(fx + w) + " 204 L" + f(fx + w) + " 228 Q" + f(fx + w + 1) + " 236 " + f(fx) + " 236 L" + f(fx - 11) + " 236 Q" + f(fx - 11) + " 230 " + f(fx - w) + ' 228Z" fill="' + bc + '"/><path d="M' + f(fx - w) + " 208 L" + f(fx + w) + ' 208" stroke="' + shade(bc, 0.25) + '" stroke-width="2"/>'; }
+      if (s === "heels") return '<path d="M' + f(fx - 7) + " 236 Q" + f(fx - 8) + " 228 " + f(fx) + " 228 L" + f(fx + 8) + " 230 L" + f(fx + 8) + ' 236Z" fill="' + (L.lip || "#e63946") + '"/><path d="M' + f(fx + 6) + " 236 L" + f(fx + 7) + ' 240" stroke="' + (L.lip || "#e63946") + '" stroke-width="2"/>';
+      return '<ellipse cx="' + f(fx - 1) + '" cy="233" rx="9" ry="5" fill="' + shoeC + '"/>';
+    }
     if (legal) {
       const gownish = O === "robe" || O === "gown";
-      if (!gownish) lower += legs + socks();
-      if (O === "tunic" || O === "suit") lower += '<path d="M78 158 L122 158 L124 210 L105 210 L100 186 L95 210 L76 210Z" fill="' + (O === "suit" ? "#2b2d42" : ocD) + '"/>';
-      else if (O === "crop") lower += '<path d="M78 156 L122 156 L124 196 L104 196 L100 184 L96 196 L76 196Z" fill="' + shade(oc, -0.35) + '"/>';
-      else if (O === "sport") {
-        const lc = L.legColor || "#2b2d42";
-        lower += '<path d="M78 150 L122 150 L121 196 L115 230 L104 230 L101 182 L99 182 L96 230 L85 230 L79 196Z" fill="' + lc + '"/><path d="M80 156 L86 229 M120 156 L114 229" stroke="' + ac + '" stroke-width="2.5"/>';
-      } else if (O === "track") lower += '<path d="M77 152 L123 152 L125 230 L104 230 L100 180 L96 230 L75 230Z" fill="' + oc + '"/><path d="M78 156 L77 229 M122 156 L123 229" stroke="#fff" stroke-width="2.5"/><path d="M75 226 L96 226 M104 226 L125 226" stroke="' + ocD + '" stroke-width="5"/>';
-      else if (O === "jacket") lower += '<path d="M77 156 L123 156 L124 228 L104 228 L100 182 L96 228 L76 228Z" fill="#3a5a9a"/><path d="M100 160 L100 182 M84 166 Q88 170 92 166" stroke="#2b4170" stroke-width="1.5" fill="none"/>';
-      else if (O === "overalls") lower += '<path d="M77 154 L123 154 L124 222 L104 222 L100 184 L96 222 L76 222Z" fill="' + oc + '"/><path d="M76 216 L96 216 M104 216 L124 216" stroke="' + ocD + '" stroke-width="4"/>';
-      else if (O === "tee") lower += '<path d="M77 154 L123 154 L134 192 L66 192Z" fill="' + (L.skirtColor || ocD) + '"/><path d="M84 156 L80 192 M93 156 L91 192 M100 156 L100 192 M107 156 L109 192 M116 156 L120 192" stroke="' + shade(L.skirtColor || ocD, -0.25) + '" stroke-width="1.4"/>';
-      if (!gownish) lower += shoes();
-      else lower += '<ellipse cx="88" cy="233" rx="9" ry="5" fill="' + shoeC + '"/><ellipse cx="112" cy="233" rx="9" ry="5" fill="' + shoeC + '"/>';
+      if (!gownish) lower += legPair(176, 231, 0, sk) + socks();
+      if (PT) {
+        lower += legPair(176, PT[1], PT[2], PT[0]);
+        if (O === "sport") lower += mir('<path d="M' + r1(lxL - K.th - 0.2) + " 182 L" + r1(footL - 3.6) + ' 228" stroke="' + ac + '" stroke-width="2.4"/>');
+        if (O === "track") lower += mir('<path d="M' + r1(lxL - K.th - 1.6) + " 182 L" + r1(footL - 5.4) + ' 228" stroke="#fff" stroke-width="2.4"/><path d="M' + r1(footL - 6) + " 226 L" + r1(footL + 6) + ' 226" stroke="' + ocD + '" stroke-width="4"/>');
+        if (O === "overalls") lower += mir('<path d="M' + r1(lxL - 7) + " 216 L" + r1(lxL + 7) + ' 216" stroke="' + ocD + '" stroke-width="4"/>');
+      }
+      lower += gownish ? mir('<ellipse cx="' + r1(footL - 2) + '" cy="233" rx="9" ry="5" fill="' + shoeC + '"/>') : mir(shoe(footL));
     } else if (body === "lamia" || body === "mermaid") {
-      lower += '<path d="M80 156 C70 198 74 226 104 232 C140 238 172 230 180 210 C184 198 172 192 160 198 C150 206 132 212 118 206 C112 200 118 180 122 156Z" fill="' + tc + '"/>' +
+      lower += '<path d="M' + lpx(K.H - 2) + ' 156 C70 198 74 226 104 232 C140 238 172 230 180 210 C184 198 172 192 160 198 C150 206 132 212 118 206 C112 200 118 180 ' + rpx(K.H - 2) + ' 156Z" fill="' + tc + '"/>' +
         '<path d="M86 170 C82 200 88 220 108 224 M96 172 C94 196 98 214 116 216" stroke="' + shade(tc, 0.25) + '" stroke-width="3" fill="none" opacity=".6"/>';
       if (body === "mermaid") lower += '<path d="M176 206 C190 190 200 186 200 176 C196 194 198 210 200 226 C192 220 184 216 176 214Z" fill="' + shade(tc, 0.15) + '"/>';
     } else if (body === "ghost") {
-      lower += '<path d="M76 150 C70 190 80 214 92 238 C96 224 102 228 106 240 C112 222 122 224 130 232 C128 200 126 176 124 150Z" fill="' + (O === "none" ? sk : oc) + '" opacity=".88"/>';
+      lower += '<path d="M' + lpx(K.W + 8) + ' 150 C70 190 80 214 92 238 C96 224 102 228 106 240 C112 222 122 224 130 232 C128 200 126 176 ' + rpx(K.W + 8) + ' 150Z" fill="' + (O === "none" ? sk : oc) + '" opacity=".88"/>';
     } else if (body === "slime") {
       lower += '<path d="M56 234 C48 190 60 148 84 130 L116 130 C140 148 152 190 144 234 C128 240 114 232 100 238 C86 232 72 240 56 234Z" fill="' + sk + '" opacity=".9"/><ellipse cx="80" cy="170" rx="9" ry="20" fill="#fff" opacity=".32"/><circle cx="118" cy="200" r="5" fill="#fff" opacity=".3"/>';
     } else if (body === "mimic") {
@@ -3475,72 +3545,109 @@ window.G = window.G || {};
         '<path d="M112 170 C116 200 132 206 124 226 C120 232 112 228 114 216 C116 204 106 196 104 170Z" fill="#ff5d8f"/>';
     }
 
-    /* ----- TORSO / OUTFIT ----- */
-    const topOnly = !legal;
+    /* ----- TORSO / OUTFIT (clipped to her silhouette) ----- */
     if (body !== "slime") {
       neck += '<rect x="93" y="100" width="14" height="22" fill="' + skD + '"/>';
-      const skinTorso = '<path d="M80 118 Q100 112 120 118 L122 162 L78 162Z" fill="' + sk + '"/>';
-      const abs = B.abs ? '<path d="M100 147 L100 160 M93 150 Q96 151.5 99 150 M101 150 Q104 151.5 107 150 M93 156 Q96 157.5 99 156 M101 156 Q104 157.5 107 156" stroke="' + shade(sk, -0.28) + '" stroke-width="1.3" fill="none" opacity=".7"/>' : "";
-      const patOver = (d) => (pat ? '<path d="' + d + '" fill="' + pat + '" opacity=".55"/>' : "");
-      if (O === "dress" || O === "rags" || O === "stripes" || O === "leaf" || O === "armor" || O === "cardigan") {
-        let hem = "L140 208 Q100 218 60 208";
-        if (O === "rags") hem = "L138 204 L130 212 L124 202 L116 214 L108 203 L100 215 L92 203 L84 214 L76 202 L68 212 L62 204";
-        if (body === "ghost") hem = "L130 168 L70 168";
-        if (topOnly && body !== "ghost") hem = "L124 166 L76 166";
-        const d = "M79 120 Q100 112 121 120 L124 156 " + hem + " L76 156Z";
-        torso += '<path d="' + d + '" fill="' + oc + '"/>' + patOver(d);
-        if (legal) torso += '<path d="M100 160 L124 156 L140 208 Q122 214 104 214Z" fill="' + ocD + '" opacity=".3"/>';
-        if (O === "stripes") torso += '<path d="M78 136 L122 136 L123 146 L77 146Z M76 162 L126 162 L130 174 L72 174Z M68 188 L134 188 L138 198 L64 198Z" fill="#1d1d24"/>';
-        if (O === "leaf") torso += '<path d="M64 206 Q70 190 82 196 Q86 210 76 214Z M92 214 Q94 196 106 198 Q110 214 98 218Z M118 212 Q120 194 134 198 Q136 212 124 214Z" fill="' + shade(oc, 0.2) + '"/>';
-        if (O === "armor") torso += '<path d="M82 128 L118 128 M80 142 L120 142" stroke="' + ocL + '" stroke-width="3"/><circle cx="100" cy="134" r="5" fill="' + ac + '"/>';
-        torso += '<path d="M77 157 L123 157" stroke="' + ac + '" stroke-width="4"/>';
-        if (O === "cardigan") torso += mir('<path d="M79 120 Q86 118 92 124 L90 196 L74 196 L76 156Z" fill="' + (L.cardiColor || "#e9c46a") + '"/><circle cx="90" cy="140" r="1.8" fill="#fff"/><circle cx="90" cy="152" r="1.8" fill="#fff"/>');
-        else torso += '<path d="M90 118 Q100 128 110 118" stroke="' + ocD + '" stroke-width="2" fill="none"/>';
-      } else if (O === "gown") {
-        const hem = legal ? "L148 232 Q100 240 52 232" : "L124 166 L76 166";
-        const d = "M79 120 Q100 112 121 120 L124 156 " + hem + " L76 156Z";
-        torso += '<path d="' + d + '" fill="' + oc + '"/>' + patOver(d) + '<path d="M100 158 L124 156 L148 232 Q124 238 104 238Z" fill="' + ocD + '" opacity=".4"/><path d="M77 157 L123 157" stroke="' + ac + '" stroke-width="4"/><path d="M88 120 L100 140 L112 120" fill="none" stroke="' + ac + '" stroke-width="2.5"/>';
-      } else if (O === "robe") {
-        const hem = legal ? "L138 232 L62 232" : "L126 166 L74 166";
-        torso += '<path d="M79 120 Q100 112 121 120 ' + hem + 'Z" fill="' + oc + '"/><path d="M100 124 L100 232" stroke="' + ac + '" stroke-width="3"/><path d="M84 120 L100 138 L116 120" fill="none" stroke="' + ac + '" stroke-width="3"/>';
-      } else if (O === "tunic" || O === "suit") {
-        const d = "M79 120 Q100 112 121 120 L125 176 L75 176Z";
-        torso += '<path d="' + d + '" fill="' + oc + '"/>' + patOver(d) + '<path d="M75 162 L125 162" stroke="' + (O === "suit" ? "#1d1d24" : ac) + '" stroke-width="4"/>';
-        if (O === "suit") torso += '<path d="M90 118 L100 134 L110 118" fill="#fff"/><path d="M97 124 L100 150 L103 124Z" fill="#e63946"/><path d="M90 118 L96 150 M110 118 L104 150" stroke="' + ocD + '" stroke-width="2"/>';
-      } else if (O === "crop") {
-        torso += skinTorso + abs + '<path d="M80 120 Q100 113 120 120 L122 144 Q100 150 78 144Z" fill="' + oc + '"/>';
-      } else if (O === "shell" || O === "none" || body === "mimic") {
-        torso += skinTorso;
-        if (O === "shell") torso += '<ellipse cx="90" cy="134" rx="10" ry="8" fill="' + oc + '"/><ellipse cx="110" cy="134" rx="10" ry="8" fill="' + oc + '"/>';
-        else if (body === "mimic") torso += '<path d="M80 120 Q100 113 120 120 L122 150 Q100 156 78 150Z" fill="' + oc + '"/>';
-      } else if (O === "sport") {
-        torso += skinTorso + abs + '<path d="M81 120 Q86 118 90 122 Q100 130 110 122 Q114 118 119 120 L121 142 Q100 147 79 142Z" fill="' + oc + '"/><path d="M79 139 Q100 144 121 139" stroke="' + ac + '" stroke-width="3" fill="none"/>' +
-          (legal ? '<path d="M78 150 L122 150 L122 154 L78 154Z" fill="' + ac + '"/>' : "");
-      } else if (O === "track") {
-        const d = "M78 120 Q100 112 122 120 L124 162 L76 162Z";
-        torso += '<path d="' + d + '" fill="' + oc + '"/><path d="M100 118 L100 162" stroke="' + ocD + '" stroke-width="2"/><rect x="98" y="122" width="4" height="6" rx="1" fill="#ced4da"/><path d="M80 124 L78 160 M120 124 L122 160" stroke="#fff" stroke-width="3"/><path d="M76 158 L124 158" stroke="' + ocD + '" stroke-width="5"/><path d="M92 118 Q100 124 108 118" stroke="#fff" stroke-width="2.5" fill="none"/>';
-      } else if (O === "hoodie") {
-        const hem = legal ? "L132 190 Q100 198 68 190" : "L126 166 L74 166";
-        const d = "M74 122 Q100 110 126 122 " + hem + "Z";
-        torso += '<path d="' + d + '" fill="' + oc + '"/>' + patOver(d) + (legal ? '<path d="M84 164 L116 164 L120 182 L80 182Z" fill="' + ocD + '"/>' : "") + '<path d="M95 120 L94 140 M105 120 L106 140" stroke="#fff" stroke-width="1.8"/><circle cx="94" cy="141" r="1.6" fill="#fff"/><circle cx="106" cy="141" r="1.6" fill="#fff"/>' +
-          (L.hoodieText ? '<text x="100" y="156" font-size="9" text-anchor="middle" font-weight="900" fill="' + ac + '" font-family="Nunito,sans-serif">' + L.hoodieText + "</text>" : "");
-      } else if (O === "overalls") {
-        torso += '<path d="M79 120 Q100 112 121 120 L123 158 L77 158Z" fill="' + (L.shirtColor || "#fff") + '"/><path d="M85 134 L115 134 L117 160 L83 160Z" fill="' + oc + '"/><path d="M86 134 L84 120 M114 134 L116 120" stroke="' + oc + '" stroke-width="4"/><circle cx="87" cy="137" r="2" fill="#ffd60a"/><circle cx="113" cy="137" r="2" fill="#ffd60a"/><rect x="94" y="142" width="12" height="9" rx="2" fill="' + ocD + '"/>';
-      } else if (O === "jacket") {
-        torso += '<path d="M80 120 Q100 113 120 120 L122 160 L78 160Z" fill="' + (L.shirtColor || "#fff") + '"/><path d="M93 136 C88 132 90 126 95 128 L100 132 L105 128 C110 126 112 132 107 136 L100 142Z" fill="' + ac + '"/>' +
-          mir('<path d="M78 120 Q88 116 92 122 L90 162 L74 162 L76 140Z" fill="' + (L.jacketColor || "#1d1d24") + '"/><path d="M92 122 L84 134 L90 136" stroke="' + shade(L.jacketColor || "#1d1d24", 0.3) + '" stroke-width="1.8" fill="none"/>');
-      } else if (O === "tee") {
-        const d = "M78 120 Q100 112 122 120 L123 156 L77 156Z";
-        torso += '<path d="' + d + '" fill="' + oc + '"/>' + patOver(d) + '<path d="M93 136 C88 132 90 126 95 128 L100 132 L105 128 C110 126 112 132 107 136 L100 142Z" fill="' + ac + '"/><path d="M90 118 Q100 126 110 118" stroke="' + ocD + '" stroke-width="2" fill="none"/>';
+      defs += '<clipPath id="' + uid + 't"><path d="' + silPath(K, legal) + '"/></clipPath>';
+      const yCut = legal || body === "ghost" ? 200 : 165;
+      const band = (y1, y2, fill, more, op) => '<g clip-path="url(#' + uid + 't)"' + (op ? ' opacity="' + op + '"' : "") + '><rect x="40" y="' + y1 + '" width="120" height="' + Math.max(0, Math.min(y2, yCut) - y1) + '" fill="' + fill + '"/>' + (more || "") + "</g>";
+      const clipped = (svg) => '<g clip-path="url(#' + uid + 't)">' + svg + "</g>";
+      const patBand = (y1, y2) => (pat ? band(y1, y2, pat, "", 0.55) : "");
+      const skinT = band(100, 200, sk);
+      const scoop = '<path d="M90 113 Q100 125 110 113 L110 110 L90 110Z" fill="' + sk + '"/>';
+      const busty = (col, op) => bustLines(K, col || shade(oc, -0.32), op);
+      const abs = B.abs ? '<path d="M100 151 L100 164 M93 154 Q96 155.5 99 154 M101 154 Q104 155.5 107 154 M93 160 Q96 161.5 99 160 M101 160 Q104 161.5 107 160" stroke="' + shade(sk, -0.28) + '" stroke-width="1.3" fill="none" opacity=".7"/>' : "";
+      const belt = '<path d="M' + lpx(K.W + 0.5) + " 150 L" + rpx(K.W + 0.5) + ' 150" stroke="' + ac + '" stroke-width="4" stroke-linecap="round"/>';
+      const heartPrint = '<path d="M95 150 C90 146 92 140 97 142 L100 146 L103 142 C108 140 110 146 105 150 L100 155Z" fill="' + ac + '"/>';
+      const skirt = (hemY, flare, jag, fill) => {
+        const sd = skirtPath(K, hemY, flare, jag);
+        defs += '<clipPath id="' + uid + 'k"><path d="' + sd + '"/></clipPath>';
+        return '<path d="' + sd + '" fill="' + fill + '"/>' + (pat && fill === oc ? '<path d="' + sd + '" fill="' + pat + '" opacity=".55"/>' : "") + '<g clip-path="url(#' + uid + 'k)"><rect x="100" y="148" width="70" height="90" fill="#000" opacity=".1"/></g>';
+      };
+      const hipBand = legal && PT ? band(PT[3], 200, PT[0]) : "";
+      switch (O) {
+        case "dress": case "rags": case "stripes": case "leaf": case "armor": case "cardigan": {
+          torso += band(100, 156, oc) + patBand(100, 156);
+          if (legal) torso += skirt(208, 12, O === "rags", oc);
+          else if (body === "ghost") torso += band(150, 200, oc);
+          if (O === "stripes") torso += band(134, 144, "#1d1d24") + (legal ? '<g clip-path="url(#' + uid + 'k)"><rect x="40" y="166" width="120" height="10" fill="#1d1d24"/><rect x="40" y="188" width="120" height="10" fill="#1d1d24"/></g>' : "");
+          if (O === "leaf" && legal) { const hw = Math.max(K.H + 12, K.W + 8); torso += [-0.7, 0, 0.7].map((t) => '<ellipse cx="' + r1(100 + t * hw) + '" cy="208" rx="7" ry="11" transform="rotate(' + t * 30 + " " + r1(100 + t * hw) + ' 208)" fill="' + shade(oc, 0.2) + '"/>').join(""); }
+          if (O === "armor") torso += clipped('<path d="M60 128 L140 128 M60 142 L140 142" stroke="' + ocL + '" stroke-width="3"/>') + '<circle cx="100" cy="146" r="4.5" fill="' + ac + '"/>';
+          else if (O !== "cardigan") torso += scoop;
+          torso += busty() + belt;
+          if (O === "cardigan") torso += mir('<path d="M' + lpx(K.S + 1) + " 121 L" + lpx(6) + " 124 L" + lpx(8) + " 196 L" + lpx(K.H + 3) + " 196 L" + lpx(K.H + 1) + " 170 L" + lpx(K.W + 1) + " 150 L" + lpx(K.Bw + 1) + ' 133Z" fill="' + (L.cardiColor || "#e9c46a") + '"/><circle cx="' + lpx(7.5) + '" cy="150" r="1.8" fill="#fff"/><circle cx="' + lpx(7.8) + '" cy="164" r="1.8" fill="#fff"/>');
+          break;
+        }
+        case "gown":
+          torso += band(100, 156, oc) + patBand(100, 156);
+          if (legal) torso += skirt(230, 24, false, oc);
+          else if (body === "ghost") torso += band(150, 200, oc);
+          torso += busty() + belt + '<path d="M88 117 L100 137 L112 117" fill="none" stroke="' + ac + '" stroke-width="2.5"/>';
+          break;
+        case "robe": {
+          const hw = Math.max(K.H, K.S) + 12;
+          torso += legal ? '<path d="M' + lpx(K.S) + " 121 Q100 112 " + rpx(K.S) + " 121 L" + rpx(hw) + " 232 L" + lpx(hw) + ' 232Z" fill="' + oc + '"/>' : band(100, 166, oc);
+          torso += busty(null, 0.3) + '<path d="M100 124 L100 ' + (legal ? 232 : 166) + '" stroke="' + ac + '" stroke-width="3"/><path d="M84 120 L100 138 L116 120" fill="none" stroke="' + ac + '" stroke-width="3"/>';
+          break;
+        }
+        case "tunic": case "suit":
+          torso += hipBand + band(100, 176, oc) + patBand(100, 176) + busty() + band(160, 164, O === "suit" ? "#1d1d24" : ac);
+          if (O === "suit") torso += '<path d="M90 116 L100 132 L110 116" fill="#fff"/><path d="M97.5 122 L100 146 L102.5 122Z" fill="#e63946"/><path d="M90 116 L96 150 M110 116 L104 150" stroke="' + ocD + '" stroke-width="2"/>';
+          else torso += scoop;
+          break;
+        case "crop":
+          torso += skinT + abs + hipBand + band(100, 144, oc) + scoop + busty();
+          break;
+        case "shell": case "none":
+          torso += skinT;
+          if (O === "shell") { const hx = r1(K.Bw * 0.45), rx = r1(7.5 + K.bust * 3); torso += '<path d="M' + r1(100 - hx - rx + 1) + " 128 Q100 124 " + r1(100 + hx + rx - 1) + ' 128" stroke="' + shade(oc, -0.2) + '" stroke-width="1.5" fill="none"/><ellipse cx="' + r1(100 - hx) + '" cy="133" rx="' + rx + '" ry="' + r1(rx * 0.8) + '" fill="' + oc + '"/><ellipse cx="' + r1(100 + hx) + '" cy="133" rx="' + rx + '" ry="' + r1(rx * 0.8) + '" fill="' + oc + '"/><path d="M' + r1(100 - hx) + " 127 L" + r1(100 - hx) + " 139 M" + r1(100 + hx) + " 127 L" + r1(100 + hx) + ' 139" stroke="' + shade(oc, -0.2) + '" stroke-width="1.2"/>'; }
+          break;
+        case "sport":
+          torso += skinT + abs + hipBand + (legal ? band(148, 152, ac) : "") + band(100, 142, oc) + '<path d="M89 112 Q100 126 111 112 L111 109 L89 109Z" fill="' + sk + '"/>' + band(138, 142, ac) + busty();
+          break;
+        case "track":
+          torso += hipBand + band(100, 162, oc) + band(157, 162, ocD) + busty(shade(oc, -0.4), 0.45) + clipped('<path d="M' + lpx(K.S - 1) + " 124 L" + lpx(K.W) + " 160 M" + rpx(K.S - 1) + " 124 L" + rpx(K.W) + ' 160" stroke="#fff" stroke-width="3"/>') +
+            '<path d="M100 116 L100 162" stroke="' + ocD + '" stroke-width="2"/><rect x="98" y="122" width="4" height="6" rx="1" fill="#ced4da"/><path d="M92 116 Q100 122 108 116" stroke="#fff" stroke-width="2.5" fill="none"/>';
+          break;
+        case "hoodie": {
+          const hw = Math.max(K.H, K.S, K.Bw) + 4, hb = legal ? 190 : 166;
+          const hd = "M" + lpx(K.S + 2) + " 122 Q100 110 " + rpx(K.S + 2) + " 122 C" + rpx(K.Bw + 4) + " 130 " + rpx(hw) + " 150 " + rpx(hw) + " " + hb + " Q100 " + (hb + 6) + " " + lpx(hw) + " " + hb + " C" + lpx(hw) + " 150 " + lpx(K.Bw + 4) + " 130 " + lpx(K.S + 2) + " 122Z";
+          torso += '<path d="' + hd + '" fill="' + oc + '"/>' + (pat ? '<path d="' + hd + '" fill="' + pat + '" opacity=".55"/>' : "") + busty(null, 0.35) +
+            (legal ? '<path d="M' + lpx(15) + " 168 L" + rpx(15) + " 168 L" + rpx(19) + " 184 L" + lpx(19) + ' 184Z" fill="' + ocD + '"/>' : "") +
+            '<path d="M95 120 L94 140 M105 120 L106 140" stroke="#fff" stroke-width="1.8"/><circle cx="94" cy="141" r="1.6" fill="#fff"/><circle cx="106" cy="141" r="1.6" fill="#fff"/>' +
+            (L.hoodieText ? '<text x="100" y="160" font-size="9" text-anchor="middle" font-weight="900" fill="' + ac + '" font-family="Nunito,sans-serif">' + L.hoodieText + "</text>" : "");
+          break;
+        }
+        case "overalls": {
+          const sc = L.shirtColor || "#fff";
+          torso += band(100, 160, sc) + busty(shade(sc, -0.35)) + hipBand + '<path d="M86 136 L114 136 L116 162 L84 162Z" fill="' + oc + '"/><path d="M87 137 L' + lpx(K.S - 5) + " 120 M113 137 L" + rpx(K.S - 5) + ' 120" stroke="' + oc + '" stroke-width="4"/><circle cx="88" cy="139" r="2" fill="#ffd60a"/><circle cx="112" cy="139" r="2" fill="#ffd60a"/><rect x="94" y="144" width="12" height="9" rx="2" fill="' + ocD + '"/>';
+          break;
+        }
+        case "jacket": {
+          const sc = L.shirtColor || "#fff", jc = L.jacketColor || "#1d1d24";
+          torso += hipBand + band(100, 160, sc) + scoop + busty(shade(sc, -0.35)) + heartPrint +
+            mir('<path d="M' + lpx(K.S + 1.5) + " 121 L" + lpx(7) + " 123 L" + lpx(9) + " 162 L" + lpx(Math.max(K.W, K.H * 0.9) + 2) + " 162 L" + lpx(K.W + 1.5) + " 150 L" + lpx(K.Bw + 1.5) + ' 133Z" fill="' + jc + '"/><path d="M' + lpx(7) + " 123 L" + lpx(14) + " 134 L" + lpx(8.5) + ' 138" stroke="' + shade(jc, 0.3) + '" stroke-width="1.8" fill="none"/>');
+          break;
+        }
+        case "tee":
+          torso += band(100, 156, oc) + patBand(100, 156) + scoop + busty() + heartPrint;
+          if (legal) {
+            const sc = L.skirtColor || ocD, hw = Math.max(K.H + 9, K.W + 8);
+            torso += skirt(192, 9, false, sc) + '<g clip-path="url(#' + uid + 'k)">' + [-0.66, -0.33, 0, 0.33, 0.66].map((t) => '<path d="M' + r1(100 + t * K.W) + " 151 L" + r1(100 + t * hw) + ' 200" stroke="' + shade(sc, -0.3) + '" stroke-width="1.3"/>').join("") + "</g>";
+          }
+          break;
+        default:
+          if (body === "mimic") torso += skinT + band(100, 150, oc) + busty();
+          else torso += band(100, 166, oc) + busty();
       }
-      if (ex.has("ribs")) torso += '<path d="M86 128 Q100 132 114 128 M84 136 Q100 141 116 136 M86 144 Q100 148 114 144" stroke="#5a5a66" stroke-width="2.5" fill="none" opacity=".7"/>';
+      if (ex.has("ribs")) torso += '<path d="M86 140 Q100 144 114 140 M86 147 Q100 151 114 147" stroke="#5a5a66" stroke-width="2.2" fill="none" opacity=".55"/>';
       // neck jewelry
       if (ex.has("choker")) torso += '<path d="M92 112 Q100 117 108 112" stroke="#1d1d24" stroke-width="4" fill="none"/><path d="M100 121 C97 118 98 116 100 117.5 C102 116 103 118 100 121Z" fill="#ff3d7f"/>';
-      if (ex.has("necklace")) torso += '<path d="M90 118 Q100 134 110 118" stroke="#ffd60a" stroke-width="1.6" fill="none"/><path d="M100 129 L102.5 134 L100 139 L97.5 134Z" fill="#c77dff"/>';
-      if (ex.has("pearls")) torso += [[90, 120], [92, 125], [95, 129], [100, 131], [105, 129], [108, 125], [110, 120]].map((q) => '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="2.3" fill="#fffbe6" stroke="#e9e4d0" stroke-width=".6"/>').join("");
+      if (ex.has("necklace")) torso += '<path d="M90 116 Q100 128 110 116" stroke="#ffd60a" stroke-width="1.6" fill="none"/><path d="M100 123 L102.5 127 L100 131 L97.5 127Z" fill="#c77dff"/>';
+      if (ex.has("pearls")) torso += [[90, 118], [92, 122], [95, 125], [100, 126.5], [105, 125], [108, 122], [110, 118]].map((q) => '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="2.3" fill="#fffbe6" stroke="#e9e4d0" stroke-width=".6"/>').join("");
       if (ex.has("bowtie")) torso += '<path d="M100 120 L90 114 L90 126Z M100 120 L110 114 L110 126Z" fill="' + (L.accent || "#e63946") + '"/><circle cx="100" cy="120" r="2.6" fill="' + shade(L.accent || "#e63946", -0.3) + '"/>';
-      if (ex.has("bandana")) torso += '<path d="M86 116 L114 116 L100 136Z" fill="#e63946"/><g fill="#fff"><circle cx="96" cy="121" r="1.2"/><circle cx="104" cy="121" r="1.2"/><circle cx="100" cy="128" r="1.2"/></g>';
-      if (ex.has("towel")) torso += '<path d="M108 118 Q122 112 128 120 L131 156 L121 158 L119 126 Q113 122 108 124Z" fill="#fff" stroke="#dee2e6" stroke-width="1"/><path d="M120 146 L130 145 M120 150 L131 149" stroke="' + (L.accent || "#4cc9f0") + '" stroke-width="2"/>';
+      if (ex.has("bandana")) torso += '<path d="M86 116 L114 116 L100 134Z" fill="#e63946"/><g fill="#fff"><circle cx="96" cy="121" r="1.2"/><circle cx="104" cy="121" r="1.2"/><circle cx="100" cy="128" r="1.2"/></g>';
+      if (ex.has("towel")) torso += '<g transform="translate(' + r1(K.S - 21) + ' 0)"><path d="M108 118 Q122 112 128 120 L131 156 L121 158 L119 126 Q113 122 108 124Z" fill="#fff" stroke="#dee2e6" stroke-width="1"/><path d="M120 146 L130 145 M120 150 L131 149" stroke="' + (L.accent || "#4cc9f0") + '" stroke-width="2"/></g>';
     }
 
     /* ----- ARMS ----- */
@@ -3553,11 +3660,11 @@ window.G = window.G || {};
       arms += '<path d="' + P.la + '" stroke="' + sc + '" stroke-width="' + (aw + 3) + '" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="44 200"/><path d="' + P.ra + '" stroke="' + sc + '" stroke-width="' + (aw + 3) + '" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="44 200"/>';
       if (O === "track") arms += '<path d="' + P.la + '" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="44 200"/><path d="' + P.ra + '" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="44 200"/>';
     } else if (body !== "slime" && O !== "crop" && O !== "shell" && O !== "none" && O !== "sport" && O !== "overalls") {
-      if (O === "robe") arms += mir('<path d="M76 120 Q64 140 60 160 L76 162 Q80 140 86 126Z" fill="' + oc + '"/>');
-      else if (O === "armor") arms += mir('<ellipse cx="78" cy="123" rx="11" ry="9" fill="' + ocL + '" stroke="' + ocD + '" stroke-width="2"/>');
-      else arms += mir('<ellipse cx="80" cy="124" rx="9" ry="8" fill="' + oc + '"/>');
+      if (O === "robe") arms += mir('<g transform="translate(' + r1(K.sl - 82) + ' 0)"><path d="M76 120 Q64 140 60 160 L76 162 Q80 140 86 126Z" fill="' + oc + '"/></g>');
+      else if (O === "armor") arms += mir('<ellipse cx="' + r1(K.sl - 4) + '" cy="123" rx="11" ry="9" fill="' + ocL + '" stroke="' + ocD + '" stroke-width="2"/>');
+      else arms += mir('<ellipse cx="' + r1(K.sl - 2) + '" cy="124" rx="9" ry="8" fill="' + oc + '"/>');
     }
-    if (ex.has("tattooarm")) arms += '<path d="M73 141 C70 138 71 135 73.5 136.5 C76 135 77 138 73 141Z" fill="#e63946" opacity=".85"/>';
+    if (ex.has("tattooarm")) arms += '<path transform="translate(' + r1(K.sl - 82) + ' 0)" d="M73 141 C70 138 71 135 73.5 136.5 C76 135 77 138 73 141Z" fill="#e63946" opacity=".85"/>';
 
     /* ----- HANDS + HELD ITEM (global coords) ----- */
     const lhG = g.bg(P.lh[0], P.lh[1]), rhG = g.bg(P.rh[0], P.rh[1]);
@@ -4746,7 +4853,7 @@ window.G = window.G || {};
     const ST = (G.SPECIES_STYLE && G.SPECIES_STYLE[sp]) || {};
     const dressy = look.body === "normal" || look.body === "float";
     const anyTop = look.body !== "slime" && look.body !== "mimic";
-    look.build = R.chance(0.75) && ST.builds ? R.pick(ST.builds) : R.pick(["regular", "regular", "petite", "tall", "athletic", "soft"]);
+    look.build = R.chance(0.7) && ST.builds ? R.pick(ST.builds) : R.pick(["regular", "regular", "petite", "tall", "athletic", "soft", "curvy", "lanky", "stocky"]);
     if (anyTop && R.chance(0.28)) look.outfit = R.pick(G.CASUAL_OUTFITS);
     if (look.outfit === "hoodie") look.hoodieText = R.pick(["SLAY", "NO.", "BRB", "HISS", "RENT?", "LOL", "MOOD", "UGH", "SIMP", "NPC", ""]);
     look.legColor = R.pick(["#2b2d42", "#1d1d24", "#7c5cff", "#ff5c8a", "#264653"]);
@@ -4788,6 +4895,10 @@ window.G = window.G || {};
     if (R.chance(0.35)) addExtra(look, R.pick(G.FUN_EXTRAS));
     if (R.chance(0.15)) addExtra(look, R.pick(G.FUN_EXTRAS));
     if (R.chance(0.08)) look.eyes = look.eyes === "big" || look.eyes === "lashes" ? "star" : look.eyes;
+    /* Everyone gets her own proportions: a little random spread around her build. */
+    const BP = G.art.BUILDS[look.build] || G.art.BUILDS.regular;
+    const jit = (v, d) => Math.round((v + R.range(-d, d)) * 100) / 100;
+    look.prop = { sw: jit(BP.sw, 0.05), bust: G.clamp(jit(BP.bust, 0.22), 0.05, 1), wst: jit(BP.wst, 0.06), hip: jit(BP.hip, 0.08), thigh: jit(BP.thigh, 0.08) };
     if (look.eyes === "cyclops" && (look.extras.indexOf("glasses") >= 0 || look.extras.indexOf("shades") >= 0)) look.extras = look.extras.filter((e) => e !== "glasses" && e !== "shades").concat(["monocle"]);
     return look;
   };

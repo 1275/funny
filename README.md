@@ -43,7 +43,9 @@ Tap the mini-map for the big map. Tap the log to read the whole story. Keys 1–
   Gym Rat (sportswear, dumbbells, flexing), Diva, E-Girl Gamer, Cottagecore, Goth, Influencer, Theater Kid,
   Astrology Girl, Crypto Girl (laser eyes), Cowgirl, Tsundere, Shy, Chaotic, Sarcastic, Wholesome, Delulu,
   Chronically Online, Girlboss, Eepy, Gremlin, Hopeless Romantic.
-- **Detailed models:** body builds (petite, tall, athletic with abs, soft), poses (flex, hand on hip, peace sign,
+- **Detailed models:** every girl has her own proportions (shoulders, bust, waist, hips, thighs), based on one of
+  8 builds (regular, petite, tall, athletic with abs, curvy, soft/plus-size, lanky, stocky) plus a random spread.
+  Clothes follow her shape, with a simple covered cartoon bust and hips. Poses (flex, hand on hip, peace sign,
   "well actually" point, arms crossed, selfie, blowing a kiss, waving), held items (dumbbell, kettlebell, protein
   shaker, phone, fan, mic, book, boba, rose, wand, staff…), outfits (sportswear, tracksuit, hoodie with text,
   overalls, leather jacket, cardigan, tee + skirt, gowns, robes, armor), patterns, sneakers/boots/heels, striped socks,

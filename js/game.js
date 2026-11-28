@@ -675,7 +675,7 @@
     const ST = (G.SPECIES_STYLE && G.SPECIES_STYLE[sp]) || {};
     const dressy = look.body === "normal" || look.body === "float";
     const anyTop = look.body !== "slime" && look.body !== "mimic";
-    look.build = R.chance(0.75) && ST.builds ? R.pick(ST.builds) : R.pick(["regular", "regular", "petite", "tall", "athletic", "soft"]);
+    look.build = R.chance(0.7) && ST.builds ? R.pick(ST.builds) : R.pick(["regular", "regular", "petite", "tall", "athletic", "soft", "curvy", "lanky", "stocky"]);
     if (anyTop && R.chance(0.28)) look.outfit = R.pick(G.CASUAL_OUTFITS);
     if (look.outfit === "hoodie") look.hoodieText = R.pick(["SLAY", "NO.", "BRB", "HISS", "RENT?", "LOL", "MOOD", "UGH", "SIMP", "NPC", ""]);
     look.legColor = R.pick(["#2b2d42", "#1d1d24", "#7c5cff", "#ff5c8a", "#264653"]);
@@ -717,6 +717,10 @@
     if (R.chance(0.35)) addExtra(look, R.pick(G.FUN_EXTRAS));
     if (R.chance(0.15)) addExtra(look, R.pick(G.FUN_EXTRAS));
     if (R.chance(0.08)) look.eyes = look.eyes === "big" || look.eyes === "lashes" ? "star" : look.eyes;
+    /* Everyone gets her own proportions: a little random spread around her build. */
+    const BP = G.art.BUILDS[look.build] || G.art.BUILDS.regular;
+    const jit = (v, d) => Math.round((v + R.range(-d, d)) * 100) / 100;
+    look.prop = { sw: jit(BP.sw, 0.05), bust: G.clamp(jit(BP.bust, 0.22), 0.05, 1), wst: jit(BP.wst, 0.06), hip: jit(BP.hip, 0.08), thigh: jit(BP.thigh, 0.08) };
     if (look.eyes === "cyclops" && (look.extras.indexOf("glasses") >= 0 || look.extras.indexOf("shades") >= 0)) look.extras = look.extras.filter((e) => e !== "glasses" && e !== "shades").concat(["monocle"]);
     return look;
   };
